@@ -42,6 +42,10 @@ func _run() -> void:
 	var completed := []
 	for type: String in ["mandala", "flower", "heart", "butterfly", "kit", "photo_collage", "photo_kit", "snowflake"]:
 		completed.append(_save_fixture(profile, type, true)["id"])
+	# A posed animal saved before puzzles kept what they show.
+	var horse := _save_fixture(profile, "animal", true)
+	horse.erase("subject")
+	completed.append(horse["id"])
 	for _i in 2:
 		_save_fixture(profile, "mandala", false)
 	SaveStore.save_profile(profile)
@@ -89,7 +93,9 @@ func _collage(type: String, count := 4) -> Dictionary:
 		regions.append({"id": i, "group": i / 2, "color": GemCatalog.color_of("ruby")})
 	return {"version": 2, "type": "collage", "width": 100, "height": 100, "slots": slots,
 		"regions": regions, "lines": PackedByteArray(), "lines_visible": PackedByteArray(),
-		"source": {"kind": "photo" if type == "photo_collage" else "mandala"},
+		"source": ({"kind": "mandala", "variant": "animal_mesh", "animal_mesh": {"species": "Horse (Farm)",
+				"pose": "gallop", "camera": "side"}} if type == "animal"
+			else {"kind": "photo" if type == "photo_collage" else "mandala"}),
 		"puzzle": {"type": type, "seed": 42, "pattern_seed": 7, "layout": "dense", "theme": "rainbow"}}
 
 
@@ -106,6 +112,14 @@ func _kit(type: String) -> Dictionary:
 
 
 func _test_gallery(menu: Control, completed: Array) -> void:
+	var horse: Dictionary = SaveStore.find(menu.profile, completed.back())
+	_check(horse.get("subject", "") == "Horse, galloping", "Older puzzles learn what they show from their pictures")
+	_check(SaveStore.load_profile()["puzzles"].any(func(m: Dictionary) -> bool: return m.get("subject", "") == "Horse, galloping"),
+		"What an older puzzle shows is saved")
+	var labels: Array = menu._completed._tiles[completed.back()].find_children("*", "Label", true, false)
+	_check(labels.any(func(l: Label) -> bool: return l.text == "Horse, galloping"), "Gallery tiles say what the picture shows")
+	var mandala_labels: Array = menu._completed._tiles[completed[0]].find_children("*", "Label", true, false)
+	_check(mandala_labels.any(func(l: Label) -> bool: return l.text == "Mandala collage"), "Pictures with nothing to name keep their kind")
 	_check(menu._list.get_child_count() == 2, "The studio contains only unfinished puzzles")
 	_check(menu._completed._tiles.size() == completed.size(), "Finished puzzles have their own section")
 	_check(menu._completed._grid.columns == 3, "The completed gallery always has three columns")

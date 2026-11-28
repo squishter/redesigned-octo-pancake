@@ -96,6 +96,10 @@ const DONE_TEXT := "Beautifully finished. Pinch and pan to admire your work."
 ## Holding the progress line this long (seconds) shows or hides the
 ## performance readout.
 const READOUT_PRESS := 0.8
+## The picture's name under the board: its font size, and the room (px)
+## it needs below the picture to show.
+const NAME_FONT_SIZE := 30
+const NAME_ROOM := 56.0
 
 ## Set before adding to the tree.
 var puzzle_id := ""
@@ -161,6 +165,11 @@ var _powers_panel: GameDialog
 var _settings_panel: SettingsDialog
 var _powers_list: VBoxContainer
 var _done_label: Label
+## What the picture shows ("Horse, galloping"): in the finished bar, and
+## while playing under the board when the whole picture leaves room there.
+var _subject := ""
+var _done_name: Label
+var _board_name: Label
 ## Tidy up places stones itself; it doesn't start again inside itself.
 var _tidying := false
 var _progress: Label
@@ -292,8 +301,16 @@ func _ready() -> void:
 	var done_row := HBoxContainer.new()
 	_done_bar.add_child(done_row)
 	done_row.add_child(UI.icon("trophy", 80))
+	var done_copy := VBoxContainer.new()
+	done_copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	done_copy.alignment = BoxContainer.ALIGNMENT_CENTER
+	done_row.add_child(done_copy)
+	_done_name = UI.label("", 40, GameTheme.GOLD, true)
+	_done_name.name = "DoneName"
+	_done_name.visible = false
+	done_copy.add_child(_done_name)
 	_done_label = UI.label(DONE_TEXT, 34, GameTheme.GOLD)
-	done_row.add_child(_done_label)
+	done_copy.add_child(_done_label)
 	_rewards_button = _button(done_row, "Rewards", _show_rewards)
 
 	_area = Control.new()
@@ -312,6 +329,21 @@ func _ready() -> void:
 	_ring.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_ring.draw.connect(_draw_ring)
 	_area.add_child(_ring)
+	_board_name = UI.label("", NAME_FONT_SIZE, GameTheme.TEXT)
+	# Outlined, to read on any board backdrop.
+	_board_name.add_theme_color_override("font_outline_color", Color(GameTheme.BG, 0.85))
+	_board_name.add_theme_constant_override("outline_size", 10)
+	_board_name.name = "BoardName"
+	_board_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_board_name.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_board_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_board_name.clip_text = true
+	_board_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_board_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_board_name.visible = false
+	_area.add_child(_board_name)
+	_board.view_changed.connect(_place_board_name)
+	_area.resized.connect(_place_board_name)
 	_perf = PerfReadout.new()
 	_perf.board = _board
 	_perf.position = Vector2(16.0, 16.0)
@@ -359,6 +391,13 @@ func _load() -> void:
 			_types[_type_of[i]]["left"] -= 1
 	_powers_on = _meta.get("powers", [])
 	Hints.upgrade(_meta)
+	_subject = GemCatalog.picture_subject(_picture)
+	if _subject != "" and _meta.get("subject", "") != _subject:
+		_meta["subject"] = _subject
+		SaveStore.save_profile(profile)
+	_done_name.text = _subject
+	_done_name.visible = _subject != ""
+	_board_name.text = _subject
 	_update_hint()
 	_overlay.setup(_picture, _type_of, colors, placed)
 	_board.show_collage(_picture, placed)
@@ -367,6 +406,7 @@ func _load() -> void:
 	_build_palette()
 	_start_lines()
 	_update_progress()
+	_place_board_name()
 	# A finished picture shows finished; one whose stones are all in but
 	# whose lines wait for paint carries on (once the lines are grouped).
 	if _filled >= slots.size() and (not _has_lines or _meta.get("done", false)):
@@ -374,6 +414,21 @@ func _load() -> void:
 	else:
 		_select(_next_open(-1))
 		_tidy_all()
+
+
+## Shows the picture's name just under it, while playing,
+## if the view (zoomed out, or a wide picture) leaves enough room there.
+func _place_board_name() -> void:
+	if _board_name == null:
+		return
+	var room := 0.0
+	if not _picture.is_empty() and not _done and _subject != "":
+		var bottom: float = (_board.view_transform() * Vector2(0.0, float(_picture["height"]))).y
+		room = _area.size.y - bottom
+	_board_name.visible = room >= NAME_ROOM
+	if _board_name.visible:
+		_board_name.position = Vector2(0.0, _area.size.y - room)
+		_board_name.size = Vector2(_area.size.x, NAME_ROOM)
 
 
 ## Gives each gem type (shape, cut and color) a number, the most used first.
@@ -1350,6 +1405,7 @@ func _finish(celebrate: bool) -> void:
 	_palette.visible = false
 	_palette_caption.hide()
 	_done_bar.visible = true
+	_place_board_name()
 	if not celebrate:
 		_completion_reward = _meta.get("completion_reward", {})
 		return

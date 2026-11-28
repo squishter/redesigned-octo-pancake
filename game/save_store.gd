@@ -200,6 +200,11 @@ static func puzzle_meta(picture: Dictionary, id: String, now: int) -> Dictionary
 	# The picture a kit is made from, for recoloring and its name.
 	if request.has("picture"):
 		meta["picture"] = request["picture"]
+	# What it shows ("Horse, galloping"), so lists can name it without
+	# loading the picture (older puzzles get it once they're opened).
+	var subject := GemCatalog.picture_subject(picture)
+	if subject != "":
+		meta["subject"] = subject
 	return meta
 
 
@@ -227,6 +232,43 @@ static func load_picture(id: String) -> Dictionary:
 	if picture.has("kit_grid") and not picture.has("slots"):
 		picture["slots"] = PuzzleMaker.kit_slots(picture)
 	return picture
+
+
+## Just a saved picture's `source` (PatternIO.to_json writes it last, so it
+## can be read without parsing the whole picture); {} if there is none.
+static func load_source(id: String) -> Dictionary:
+	var path := _path(id, "json")
+	if not FileAccess.file_exists(path):
+		return {}
+	var text := FileAccess.get_file_as_string(path)
+	var at := text.rfind('"source":')
+	if at >= 0 and text.ends_with("}"):
+		var tail: Variant = JSON.parse_string(text.substr(at + 9, text.length() - at - 10))
+		if tail is Dictionary:
+			return PatternIO._decode(tail)
+	var picture := PatternIO.from_json(text)
+	return picture.get("source", {}) if picture.get("source") is Dictionary else {}
+
+
+## Gives puzzles saved before they kept what they show (`subject`, see
+## puzzle_meta) theirs, read from their pictures once, and saves the
+## profile if any changed. "" marks a puzzle with nothing to name.
+static func fill_subjects(profile: Dictionary) -> void:
+	var changed := false
+	for meta: Dictionary in profile.get("puzzles", []):
+		if meta.has("subject"):
+			continue
+		meta["subject"] = GemCatalog.picture_subject({"source": load_source(str(meta["id"]))})
+		changed = true
+	if changed:
+		save_profile(profile)
+
+
+## A puzzle's name in lists: what it shows ("Horse, galloping") when
+## known, else its kind ("Animal collage").
+static func puzzle_label(meta: Dictionary) -> String:
+	var subject := str(meta.get("subject", ""))
+	return subject if subject != "" else GemCatalog.puzzle_title(meta)
 
 
 ## Placed stones as one byte per slot (1 placed), `count` long.

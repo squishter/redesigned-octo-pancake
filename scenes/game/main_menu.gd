@@ -694,6 +694,7 @@ func _refresh_list() -> void:
 	for child in _list.get_children():
 		_list.remove_child(child)
 		child.queue_free()
+	SaveStore.fill_subjects(profile)
 	var all_puzzles: Array = profile["puzzles"]
 	_completed.set_puzzles(all_puzzles)
 	var puzzles := all_puzzles.filter(func(meta: Dictionary) -> bool: return not meta.get("done", false))
@@ -780,7 +781,7 @@ func _card(meta: Dictionary) -> Control:
 	copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(copy)
 	copy.add_child(UI.label("COMPLETE" if meta["done"] else "IN YOUR STUDIO", 25, GameTheme.MINT))
-	copy.add_child(UI.label(GemCatalog.puzzle_title(meta), 42, GameTheme.GOLD))
+	copy.add_child(UI.label(SaveStore.puzzle_label(meta), 42, GameTheme.GOLD))
 	var colors := CompletedPuzzles.color_name(meta)
 	copy.add_child(UI.label("%s · %s" % [colors, _ago(meta["updated"])], 28, GameTheme.TEXT_DIM))
 	var fraction := float(meta["filled"]) / maxi(1, int(meta["total"]))
