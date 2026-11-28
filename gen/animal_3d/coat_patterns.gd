@@ -9,6 +9,8 @@ extends RefCounted
 ## every boundary is a clean, regular outline rather than a blob.
 
 const VERSION := 2
+## The decorative coats the long-winged Mesh2Motion birds take.
+const BIRD_MOTIFS := ["polka_dots", "stars", "petals", "hearts"]
 const DECORATIVE := [
 	"stripes",
 	"polka_dots",
@@ -75,6 +77,15 @@ var _portrait := false
 
 static func available(model_id: String, mode := "all") -> PackedStringArray:
 	var kind := AnimalPoseCatalog.anatomy(model_id)
+	if model_id.begins_with("m2m_"):
+		# Body-chart lattices swirl across these birds' long wings; scattered
+		# motifs sit on the surface and read well.
+		if mode == "natural":
+			return PackedStringArray(["source"])
+		var scattered := PackedStringArray(BIRD_MOTIFS)
+		if mode != "decorative":
+			scattered.insert(0, "source")
+		return scattered
 	var natural: Array = NATURAL.get(kind, ["source"]).duplicate()
 	if model_id == "farm_zebra":
 		natural = ["source", "zebra"]

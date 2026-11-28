@@ -13,6 +13,8 @@ const VIEWS := {
 	"head_front_high": {"yaw": 6.0, "elevation": 7.0, "padding": 1.12, "head": true}
 }
 const SIDE_ACTIONS := ["walk", "run", "gallop", "trot", "jump", "landing", "kick", "look_back"]
+## Flying birds are seen from higher up, so spread wings don't point at the camera.
+const FLIGHT_ELEVATION := 38.0
 
 
 static func available(animal: AnimalPoseModel) -> PackedStringArray:
@@ -45,7 +47,10 @@ static func frame(animal: AnimalPoseModel, preset: String, aspect := 1.0) -> Dic
 	var right := direction.cross(Vector3.UP).normalized()
 	if right.length() < 0.001:
 		right = Vector3.RIGHT
-	direction = direction.rotated(right, deg_to_rad(-view.elevation)).normalized()
+	var elevation: float = view.elevation
+	if not head and _flying(animal):
+		elevation += FLIGHT_ELEVATION
+	direction = direction.rotated(right, deg_to_rad(-elevation)).normalized()
 	var up := Vector3.UP if absf(direction.dot(Vector3.UP)) < 0.98 else Vector3.FORWARD
 	var basis := Basis.looking_at(-direction, up)
 	var inverse := basis.inverse()
@@ -89,9 +94,23 @@ static func apply(camera: Camera3D, animal: AnimalPoseModel, preset: String, asp
 	return true
 
 
-static func _portrait_allowed(animal: AnimalPoseModel) -> bool:
+static func _flying(animal: AnimalPoseModel) -> bool:
+	if animal.source_info.locomotion != "bird":
+		return false
+	var preset: String = animal.last_pose.get("preset", "")
+	# A flight-only bird rests on a glide frame.
 	return (
-		animal.source_info.locomotion in ["quadruped", "bird"]
+		preset in AnimalPoseCatalog.AIRBORNE
+		or (preset == "rest" and animal.last_pose.get("grounding", "") == "authored")
+	)
+
+
+static func _portrait_allowed(animal: AnimalPoseModel) -> bool:
+	# Bird, dinosaur and giraffe head crops pick up the neck (and wing roots)
+	# and read as a blob.
+	return (
+		animal.source_info.locomotion == "quadruped"
+		and AnimalPoseCatalog.anatomy(animal.model_id) not in ["dinosaur", "giraffe"]
 		and animal.head_direction().dot(animal.forward_direction()) > 0.35
 		and animal.head_vertices().size() >= 12
 	)

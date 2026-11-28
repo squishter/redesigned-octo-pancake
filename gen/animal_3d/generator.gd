@@ -4,35 +4,58 @@ extends RefCounted
 ## app's ordinary polylines, motif families and closed paintable regions.
 
 const CATALOG = preload("res://assets/animals/posed/catalog.json")
-## Caricature "toy" meshes (Gobkit's big-eyed, blocky animals). A seeded pick
-## draws from them only this often, so most pictures show lifelike animals.
-const TOY_PREFIXES := ["gobkit_"]
-const TOY_CHANCE := 0.1
 
 
-static func is_toy(model_id: String) -> bool:
-	return TOY_PREFIXES.any(func(prefix: String) -> bool: return model_id.begins_with(prefix))
-
-
-## A seeded model, skipping the last 3 `recent` records ({"model": id}) and
-## choosing a toy mesh with TOY_CHANCE (when one is left to choose).
+## A seeded model, skipping the last 3 `recent` records ({"model": id}).
 static func pick_model(rng: RandomNumberGenerator, recent: Array = []) -> String:
 	var used := []
 	for row: Variant in recent.slice(maxi(0, recent.size() - 3)):
 		if row is Dictionary:
 			used.append(row.get("model", ""))
 	var choices: Array = CATALOG.data.models.keys().filter(func(key): return key not in used)
-	var toys := choices.filter(is_toy)
-	var lifelike := choices.filter(func(key): return not is_toy(key))
-	var pool := lifelike
-	if lifelike.is_empty() or (not toys.is_empty() and rng.randf() < TOY_CHANCE):
-		pool = toys
-	return pool[rng.randi_range(0, pool.size() - 1)]
+	return choices[rng.randi_range(0, choices.size() - 1)]
+
+
+## A seeded pick is retried with derived seeds until it has at least MIN_AREAS
+## paintable areas roomy enough for stones (inscribed radius MIN_DEPTH in unit
+## space; specks of a photo texture vanish at puzzle scale), so a plain coat on
+## a close crop or a bird in plain plumage doesn't make a near-empty puzzle.
+## The first KEEP_MODEL retries keep the animal and ask for a decorative coat
+## (animals with flat natural colors would otherwise rarely appear); later ones
+## pick afresh. Options that pin a choice (as a saved replay does) are never
+## retried, so replays regrow exactly.
+const MIN_AREAS := 5
+const MIN_DEPTH := 0.03
+const ATTEMPTS := 8
+const KEEP_MODEL := 3
+const PINNING := ["model", "pose", "pose_record", "camera", "coat"]
 
 
 static func generate(seed_value: int, options: Dictionary = {}) -> Dictionary:
+	var design := _attempt(seed_value, seed_value, options)
+	if PINNING.any(func(key: String) -> bool: return options.has(key)) or design.is_empty():
+		return design
+	var keep := options.duplicate()
+	keep.model = design.model
+	if not options.has("coat_mode"):
+		keep.coat_mode = "decorative"
+	var attempt := 1
+	while attempt < ATTEMPTS and not design.is_empty() and roomy_areas(design) < MIN_AREAS:
+		var retry_options: Dictionary = keep if attempt <= KEEP_MODEL else options
+		design = _attempt(seed_value, seed_value * 31 + attempt * 7919, retry_options)
+		attempt += 1
+	return design
+
+
+static func roomy_areas(design: Dictionary) -> int:
+	return design.marks.filter(func(mark: Dictionary) -> bool: return mark.depth >= MIN_DEPTH).size()
+
+
+## One seeded try. `pick_seed` drives every hidden choice (and the default coat
+## seed, which the saved coat record keeps); the picture keeps `seed_value`.
+static func _attempt(seed_value: int, pick_seed: int, options: Dictionary) -> Dictionary:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = seed_value
+	rng.seed = pick_seed
 	var id: String = options.get("model", "")
 	if id not in CATALOG.data.models:
 		id = pick_model(rng, options.get("recent", []))
@@ -85,7 +108,7 @@ static func generate(seed_value: int, options: Dictionary = {}) -> Dictionary:
 	var coat := AnimalSurfaceCoat.make(
 		id,
 		style,
-		options.get("coat_seed", coat_record.get("seed", seed_value)),
+		options.get("coat_seed", coat_record.get("seed", pick_seed)),
 		options.get("coat_scale", coat_record.get("scale", 1.0))
 	)
 	if coat != null:

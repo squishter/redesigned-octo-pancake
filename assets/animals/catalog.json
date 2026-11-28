@@ -193,86 +193,6 @@
       "sha256": "f2196e8997f64e291e67e0ee8b6c2577d1241bf9db5ea32799a0c55745d9da75",
       "display_name": "Lion cub"
     },
-    "gobkit_anglerfish": {
-      "scene": "res://assets/animals/models/gobkit_anglerfish.glb",
-      "rig": "gobkit",
-      "locomotion": "free",
-      "coat_flow": false,
-      "sha256": "8d07bd212527ec2e0ba2d42367dcf65ae91eb35538fb3b57a2bfd8e1d8ac60fa",
-      "display_name": "Anglerfish"
-    },
-    "gobkit_bat": {
-      "scene": "res://assets/animals/models/gobkit_bat.glb",
-      "rig": "gobkit",
-      "locomotion": "free",
-      "coat_flow": false,
-      "sha256": "1a4317609094c64d3f751adb9150df628aaf7902f7440174afcb642c30e0e072",
-      "display_name": "Bat"
-    },
-    "gobkit_corgi": {
-      "scene": "res://assets/animals/models/gobkit_corgi.glb",
-      "rig": "gobkit",
-      "locomotion": "quadruped",
-      "coat_flow": false,
-      "sha256": "95cd2c4d53d70ee9dd2e1329dcb6de7d4a725301d504a4f2f00ecb34dc1a0851",
-      "display_name": "Corgi"
-    },
-    "gobkit_duck": {
-      "scene": "res://assets/animals/models/gobkit_duck.glb",
-      "rig": "gobkit",
-      "locomotion": "bird",
-      "coat_flow": false,
-      "sha256": "6550a5807bc83edbadec0759155b3d9242b6ce6b980213a3872b49db80dfd579",
-      "display_name": "Duck"
-    },
-    "gobkit_hippo": {
-      "scene": "res://assets/animals/models/gobkit_hippo.glb",
-      "rig": "gobkit",
-      "locomotion": "quadruped",
-      "coat_flow": false,
-      "sha256": "6a911f141482994f890911429e0863353a10fb567822e553b91a273e0fb1d5bd",
-      "display_name": "Hippo"
-    },
-    "gobkit_jellyfish": {
-      "scene": "res://assets/animals/models/gobkit_jellyfish.glb",
-      "rig": "gobkit",
-      "locomotion": "free",
-      "coat_flow": false,
-      "sha256": "b0625fa8a726c594afc47a317b997d98da97b163fe551b15e32262854c99ea46",
-      "display_name": "Jellyfish"
-    },
-    "gobkit_platypus": {
-      "scene": "res://assets/animals/models/gobkit_platypus.glb",
-      "rig": "gobkit",
-      "locomotion": "quadruped",
-      "coat_flow": false,
-      "sha256": "9d5e67a5147dabe04c5e3f677b10aa8042ed4efe337378bccc3b7dd6338d99b6",
-      "display_name": "Platypus"
-    },
-    "gobkit_red": {
-      "scene": "res://assets/animals/models/gobkit_red.glb",
-      "rig": "gobkit",
-      "locomotion": "quadruped",
-      "coat_flow": false,
-      "sha256": "412df0483b64f3339dfa8405c75c194effb90b72bb279bd233bfb4653d70c7a8",
-      "display_name": "Red panda"
-    },
-    "gobkit_rhino": {
-      "scene": "res://assets/animals/models/gobkit_rhino.glb",
-      "rig": "gobkit",
-      "locomotion": "quadruped",
-      "coat_flow": false,
-      "sha256": "65cea4e6533e50d00efdde03de3e792f7337736d97b8f8c8f8b12c4bc0ee5017",
-      "display_name": "Rhino"
-    },
-    "gobkit_shark": {
-      "scene": "res://assets/animals/models/gobkit_shark.glb",
-      "rig": "gobkit",
-      "locomotion": "free",
-      "coat_flow": false,
-      "sha256": "0fc450c99f0fd9f2e5d774ef58cd42b8d8d927bed138444254204b366595dc42",
-      "display_name": "Shark"
-    },
     "shepherd_shepherd": {
       "scene": "res://assets/animals/models/shepherd_shepherd.glb",
       "rig": "quaternius",
@@ -296,6 +216,136 @@
       "coat_flow": false,
       "sha256": "7c6e8721df9cbd104355c303c70344d002285d0a2979867599d0ae794da35604",
       "display_name": "Tuxedo cat"
+    },
+    "m2m_gull": {
+      "scene": "res://assets/animals/models/m2m_gull.glb",
+      "rig": "m2m_bird",
+      "locomotion": "bird",
+      "coat_flow": false,
+      "sha256": "3ce1387eaa61b43bce606a9aba3fb34a907c9c7b594151ee15ea859e9b0ea8b8",
+      "display_name": "Gull"
+    },
+    "m2m_eagle": {
+      "scene": "res://assets/animals/models/m2m_eagle.glb",
+      "rig": "m2m_bird",
+      "locomotion": "bird",
+      "coat_flow": false,
+      "sha256": "cdbde4e0738bfd95b079ff5f0a406957e39c7c130f259529d7a49d0321572147",
+      "display_name": "Bald eagle",
+      "airborne_only": true
+    },
+    "kelgar_rooster": {
+      "scene": "res://assets/animals/models/kelgar_rooster.glb",
+      "rig": "kelgar_rooster",
+      "locomotion": "bird",
+      "coat_flow": false,
+      "sha256": "9a0e44a0a1a5eb0c12bc8e0cbd5f5fbacafa60ae9133b2ff4412f6842eb75215",
+      "display_name": "Rooster"
+    },
+    "kelgar_hen": {
+      "scene": "res://assets/animals/models/kelgar_hen.glb",
+      "rig": "kelgar_hen",
+      "locomotion": "bird",
+      "coat_flow": false,
+      "sha256": "10c47d24532e7cb811f201d0c4b5b36c2921187a3e3b1d8496c2d8e81d0aa14e",
+      "display_name": "Hen"
+    },
+    "m2m_albatross": {
+      "scene": "res://assets/animals/models/m2m_albatross.glb",
+      "rig": "m2m_bird",
+      "locomotion": "bird",
+      "coat_flow": false,
+      "sha256": "a7a0424884598be1a38ac9356b9a292c367803f612d7ead579db58c4f4dab937",
+      "display_name": "Albatross",
+      "airborne_only": true
+    },
+    "quaternius_trex": {
+      "scene": "res://assets/animals/models/quaternius_trex.glb",
+      "rig": "quaternius_dino_biped",
+      "locomotion": "biped",
+      "coat_flow": false,
+      "sha256": "c41bae540c21186128c8b21e0d23d6bda0b17a32d6a56b45d816281b6fbdbe49",
+      "display_name": "T. rex"
+    },
+    "quaternius_velociraptor": {
+      "scene": "res://assets/animals/models/quaternius_velociraptor.glb",
+      "rig": "quaternius_dino_biped",
+      "locomotion": "biped",
+      "coat_flow": false,
+      "sha256": "9e15d99fc46e8e859338c0fe182fc66fcfdd826c117879170ad5f3218f545d0d",
+      "display_name": "Velociraptor"
+    },
+    "quaternius_parasaurolophus": {
+      "scene": "res://assets/animals/models/quaternius_parasaurolophus.glb",
+      "rig": "quaternius_dino_biped",
+      "locomotion": "biped",
+      "coat_flow": false,
+      "sha256": "0b1d9ec0d89cf911f37764f300478db1412da5fb661780d9daa18fdacec6f7ea",
+      "display_name": "Parasaurolophus"
+    },
+    "quaternius_stegosaurus": {
+      "scene": "res://assets/animals/models/quaternius_stegosaurus.glb",
+      "rig": "quaternius_dino",
+      "locomotion": "quadruped",
+      "coat_flow": false,
+      "sha256": "5369a2a4bdd44b885e7fbc83ee56503fda97efa3cd85cf66982c98fd51e80c85",
+      "display_name": "Stegosaurus"
+    },
+    "quaternius_triceratops": {
+      "scene": "res://assets/animals/models/quaternius_triceratops.glb",
+      "rig": "quaternius_dino",
+      "locomotion": "quadruped",
+      "coat_flow": false,
+      "sha256": "5546f9c43543e4cda4ecbae69e159002c7c88b74fc501540383ab530188d8ddc",
+      "display_name": "Triceratops"
+    },
+    "quaternius_apatosaurus": {
+      "scene": "res://assets/animals/models/quaternius_apatosaurus.glb",
+      "rig": "quaternius_dino",
+      "locomotion": "quadruped",
+      "coat_flow": false,
+      "sha256": "b9f437e9a9e6314547ec734665d86f998e77a859c67f8ac8ee1e59683aad2adb",
+      "display_name": "Apatosaurus"
+    },
+    "snabisch_rabbit": {
+      "scene": "res://assets/animals/models/snabisch_rabbit.glb",
+      "rig": "snabisch_rabbit",
+      "locomotion": "quadruped",
+      "coat_flow": false,
+      "sha256": "5d0729424fdba07d063acaa83507b9333e0d8dd938a75f535d27ed1af216821a",
+      "display_name": "Rabbit"
+    },
+    "sketchfab_african_penguin": {
+      "scene": "res://assets/animals/models/sketchfab_african_penguin.glb",
+      "rig": "sketchfab_african_penguin",
+      "locomotion": "bird",
+      "coat_flow": false,
+      "sha256": "2970f5d9b24e778057bf5aa6c9510999dbd32075a7da32a785081894d1185076",
+      "display_name": "African penguin"
+    },
+    "sketchfab_flamingo": {
+      "scene": "res://assets/animals/models/sketchfab_flamingo.glb",
+      "rig": "sketchfab_flamingo",
+      "locomotion": "bird",
+      "coat_flow": false,
+      "sha256": "a38c45c73561553042125a0ad36dcf35db88c37324316f571c9920175a41f36c",
+      "display_name": "Flamingo"
+    },
+    "sketchfab_giraffe": {
+      "scene": "res://assets/animals/models/sketchfab_giraffe.glb",
+      "rig": "sketchfab_giraffe",
+      "locomotion": "quadruped",
+      "coat_flow": false,
+      "sha256": "7cb636cff13205e4d5fc2178797a1081dc05f5f317c01cdc3cedfa687e3ea45e",
+      "display_name": "Giraffe"
+    },
+    "sketchfab_seahorse": {
+      "scene": "res://assets/animals/models/sketchfab_seahorse.glb",
+      "rig": "sketchfab_seahorse",
+      "locomotion": "free",
+      "coat_flow": false,
+      "sha256": "b0cecffe1b3efeb85fee30dc12837f6fa999b16b0bbf89324324df21d1d98678",
+      "display_name": "Seahorse"
     }
   }
 }

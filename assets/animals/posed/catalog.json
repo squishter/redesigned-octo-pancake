@@ -161,135 +161,172 @@
 			"source_sha256": "2aeaa23e4fefede778f754c953bc7009650dbf6b6c617055ae771d303516dab8",
 			"states": 20.0
 		},
-		"gobkit_anglerfish": {
-			"anatomy": "fish",
-			"data_sha256": "88bd403c0f59937b3678e46ff28127b0a64488422cc24f2dd44c1c312d8636ed",
-			"file": "res://assets/animals/posed/gobkit_anglerfish.dat",
-			"name": "Anglerfish",
+		"kelgar_hen": {
+			"anatomy": "fowl",
+			"data_sha256": "d9c12a3d19a62d3771ace63ff352477169ebf4e8668338b6372d43b3ad85732a",
+			"file": "res://assets/animals/posed/kelgar_hen.dat",
+			"name": "Hen",
 			"presets": [
 				"rest",
-				"idle",
-				"swim"
-			],
-			"source_sha256": "8d07bd212527ec2e0ba2d42367dcf65ae91eb35538fb3b57a2bfd8e1d8ac60fa",
-			"states": 6.0
-		},
-		"gobkit_bat": {
-			"anatomy": "bat",
-			"data_sha256": "c71d8cb0d68f61a13ebde4bf4c87a6fd75d4ef1d6c8467ed64b1968fa1282c68",
-			"file": "res://assets/animals/posed/gobkit_bat.dat",
-			"name": "Bat",
-			"presets": [
-				"rest",
-				"idle",
-				"fly"
-			],
-			"source_sha256": "1a4317609094c64d3f751adb9150df628aaf7902f7440174afcb642c30e0e072",
-			"states": 6.0
-		},
-		"gobkit_corgi": {
-			"anatomy": "canine",
-			"data_sha256": "b236c1fe5b3bcad6807246a89e317033344f266055d7a0c82ff1deaae251a57c",
-			"file": "res://assets/animals/posed/gobkit_corgi.dat",
-			"name": "Corgi",
-			"presets": [
-				"rest",
+				"peck",
 				"idle",
 				"walk"
 			],
-			"source_sha256": "95cd2c4d53d70ee9dd2e1329dcb6de7d4a725301d504a4f2f00ecb34dc1a0851",
-			"states": 8.0
+			"source_sha256": "10c47d24532e7cb811f201d0c4b5b36c2921187a3e3b1d8496c2d8e81d0aa14e",
+			"states": 10.0
 		},
-		"gobkit_duck": {
-			"anatomy": "other",
-			"data_sha256": "50c4bb9f29c20366b6b7e829c7302e70cf4c07f7a3d1393be78a4d571cc788c0",
-			"file": "res://assets/animals/posed/gobkit_duck.dat",
-			"name": "Duck",
+		"kelgar_rooster": {
+			"anatomy": "fowl",
+			"data_sha256": "920c5c85fe458cd76b76a5d7dd9d6a12be8552e595b191c426f182a68bb9d6ef",
+			"file": "res://assets/animals/posed/kelgar_rooster.dat",
+			"name": "Rooster",
 			"presets": [
 				"rest",
 				"idle",
+				"peck",
+				"crow",
 				"walk"
 			],
-			"source_sha256": "6550a5807bc83edbadec0759155b3d9242b6ce6b980213a3872b49db80dfd579",
-			"states": 8.0
+			"source_sha256": "9a0e44a0a1a5eb0c12bc8e0cbd5f5fbacafa60ae9133b2ff4412f6842eb75215",
+			"states": 12.0
 		},
-		"gobkit_hippo": {
-			"anatomy": "other",
-			"data_sha256": "18a647a3e27083b375475131b1699a57917134b20dbb6201be2e6521bf724bc6",
-			"file": "res://assets/animals/posed/gobkit_hippo.dat",
-			"name": "Hippo",
+		"m2m_albatross": {
+			"anatomy": "bird",
+			"data_sha256": "fdee7bb2a4ec052a7d4655860879deced6e8034e87281476881613cda0650bdd",
+			"file": "res://assets/animals/posed/m2m_albatross.dat",
+			"name": "Albatross",
 			"presets": [
 				"rest",
+				"flap",
+				"glide",
+				"land",
+				"take_off"
+			],
+			"source_sha256": "a7a0424884598be1a38ac9356b9a292c367803f612d7ead579db58c4f4dab937",
+			"states": 16.0
+		},
+		"m2m_eagle": {
+			"anatomy": "bird",
+			"data_sha256": "53dea2f97c266b6cf1aad0135e5e4a706d1aa1921fd31a74d3e9fee956cb31f2",
+			"file": "res://assets/animals/posed/m2m_eagle.dat",
+			"name": "Bald eagle",
+			"presets": [
+				"rest",
+				"flap",
+				"glide",
+				"land",
+				"take_off"
+			],
+			"source_sha256": "cdbde4e0738bfd95b079ff5f0a406957e39c7c130f259529d7a49d0321572147",
+			"states": 16.0
+		},
+		"m2m_gull": {
+			"anatomy": "bird",
+			"data_sha256": "a9c196478085aaadb63213f7ac5bc2092dec2a33e623c0b2b9011060b43f3f7f",
+			"file": "res://assets/animals/posed/m2m_gull.dat",
+			"name": "Gull",
+			"presets": [
+				"rest",
+				"flap",
+				"glide",
+				"hop",
 				"idle",
+				"land",
+				"take_off",
 				"walk"
 			],
-			"source_sha256": "6a911f141482994f890911429e0863353a10fb567822e553b91a273e0fb1d5bd",
-			"states": 8.0
+			"source_sha256": "3ce1387eaa61b43bce606a9aba3fb34a907c9c7b594151ee15ea859e9b0ea8b8",
+			"states": 24.0
 		},
-		"gobkit_jellyfish": {
-			"anatomy": "jellyfish",
-			"data_sha256": "34d281a2193ea3e83464078d8c2ae67b9855211e3e45c5230c21129c1684c845",
-			"file": "res://assets/animals/posed/gobkit_jellyfish.dat",
-			"name": "Jellyfish",
+		"quaternius_apatosaurus": {
+			"anatomy": "dinosaur",
+			"data_sha256": "59f4bbcca5d3b99ac214a93afe5a81f0371e2bc6160dbf69c2ed8031091b7b4b",
+			"file": "res://assets/animals/posed/quaternius_apatosaurus.dat",
+			"name": "Apatosaurus",
 			"presets": [
 				"rest",
 				"idle",
-				"drift"
-			],
-			"source_sha256": "b0625fa8a726c594afc47a317b997d98da97b163fe551b15e32262854c99ea46",
-			"states": 6.0
-		},
-		"gobkit_platypus": {
-			"anatomy": "other",
-			"data_sha256": "e0782d49d1204371733487ae798386bfe77a2c4490d269f4ec75c8fb4f1f7ea9",
-			"file": "res://assets/animals/posed/gobkit_platypus.dat",
-			"name": "Platypus",
-			"presets": [
-				"rest",
-				"idle",
+				"jump",
+				"run",
 				"walk"
 			],
-			"source_sha256": "9d5e67a5147dabe04c5e3f677b10aa8042ed4efe337378bccc3b7dd6338d99b6",
-			"states": 8.0
+			"source_sha256": "b9f437e9a9e6314547ec734665d86f998e77a859c67f8ac8ee1e59683aad2adb",
+			"states": 16.0
 		},
-		"gobkit_red": {
-			"anatomy": "other",
-			"data_sha256": "fae3702f7e73d6637399989d22a757dcfd829e07b5ba321fc156480bbac93fe6",
-			"file": "res://assets/animals/posed/gobkit_red.dat",
-			"name": "Red panda",
+		"quaternius_parasaurolophus": {
+			"anatomy": "dinosaur",
+			"data_sha256": "99d5da026e3dc58ad9f44679794fdf5edef0e4bb2c1b78e4fdd76b88685ea713",
+			"file": "res://assets/animals/posed/quaternius_parasaurolophus.dat",
+			"name": "Parasaurolophus",
 			"presets": [
 				"rest",
 				"idle",
+				"jump",
+				"run",
 				"walk"
 			],
-			"source_sha256": "412df0483b64f3339dfa8405c75c194effb90b72bb279bd233bfb4653d70c7a8",
-			"states": 8.0
+			"source_sha256": "0b1d9ec0d89cf911f37764f300478db1412da5fb661780d9daa18fdacec6f7ea",
+			"states": 16.0
 		},
-		"gobkit_rhino": {
-			"anatomy": "other",
-			"data_sha256": "d842778c089d734320cb8a08ce719e8c7837087a7970eccccd9386fccaa7460f",
-			"file": "res://assets/animals/posed/gobkit_rhino.dat",
-			"name": "Rhino",
+		"quaternius_stegosaurus": {
+			"anatomy": "dinosaur",
+			"data_sha256": "f2b8281ac1efa284a43f466d728d2efbdbca8f3301caabe94ab7ec49bc523353",
+			"file": "res://assets/animals/posed/quaternius_stegosaurus.dat",
+			"name": "Stegosaurus",
 			"presets": [
 				"rest",
 				"idle",
+				"jump",
+				"run",
 				"walk"
 			],
-			"source_sha256": "65cea4e6533e50d00efdde03de3e792f7337736d97b8f8c8f8b12c4bc0ee5017",
-			"states": 8.0
+			"source_sha256": "5369a2a4bdd44b885e7fbc83ee56503fda97efa3cd85cf66982c98fd51e80c85",
+			"states": 16.0
 		},
-		"gobkit_shark": {
-			"anatomy": "fish",
-			"data_sha256": "47865a5c72da4fc71f2cffd758476d6452ef6c255cff75fe36002ef8a6e0ddcd",
-			"file": "res://assets/animals/posed/gobkit_shark.dat",
-			"name": "Shark",
+		"quaternius_trex": {
+			"anatomy": "dinosaur",
+			"data_sha256": "fb6b5a3a9b7a701e7f786dd0c598c7d352221c1ed37fe7ef212155ffb15880ab",
+			"file": "res://assets/animals/posed/quaternius_trex.dat",
+			"name": "T. rex",
 			"presets": [
 				"rest",
 				"idle",
-				"swim"
+				"jump",
+				"run",
+				"walk"
 			],
-			"source_sha256": "0fc450c99f0fd9f2e5d774ef58cd42b8d8d927bed138444254204b366595dc42",
-			"states": 6.0
+			"source_sha256": "c41bae540c21186128c8b21e0d23d6bda0b17a32d6a56b45d816281b6fbdbe49",
+			"states": 16.0
+		},
+		"quaternius_triceratops": {
+			"anatomy": "dinosaur",
+			"data_sha256": "1aff5dc401abd751a6785a4ac121b033f8b723502a39b11e7cfbe2112a57f646",
+			"file": "res://assets/animals/posed/quaternius_triceratops.dat",
+			"name": "Triceratops",
+			"presets": [
+				"rest",
+				"idle",
+				"jump",
+				"run",
+				"walk"
+			],
+			"source_sha256": "5546f9c43543e4cda4ecbae69e159002c7c88b74fc501540383ab530188d8ddc",
+			"states": 16.0
+		},
+		"quaternius_velociraptor": {
+			"anatomy": "dinosaur",
+			"data_sha256": "fdd8b8f6ea4b9766436d6c5f9a32a3d471c4be1311aa8547a0e809a00e3c82b9",
+			"file": "res://assets/animals/posed/quaternius_velociraptor.dat",
+			"name": "Velociraptor",
+			"presets": [
+				"rest",
+				"idle",
+				"jump",
+				"run",
+				"walk"
+			],
+			"source_sha256": "9e15d99fc46e8e859338c0fe182fc66fcfdd826c117879170ad5f3218f545d0d",
+			"states": 16.0
 		},
 		"shepherd_shepherd": {
 			"anatomy": "canine",
@@ -313,6 +350,77 @@
 			],
 			"source_sha256": "ca9925e5aeb95242dd77a7474f6b54db93ad5de4beb45de290024cf6447ccd65",
 			"states": 32.0
+		},
+		"sketchfab_african_penguin": {
+			"anatomy": "penguin",
+			"data_sha256": "a4df5a55d94693bc49e50c899e5d67426fa5aeffc6549c8a63e0b132b0196c90",
+			"file": "res://assets/animals/posed/sketchfab_african_penguin.dat",
+			"name": "African penguin",
+			"presets": [
+				"rest",
+				"call",
+				"idle",
+				"swim",
+				"preen",
+				"shake",
+				"sit",
+				"sleep",
+				"walk"
+			],
+			"source_sha256": "2970f5d9b24e778057bf5aa6c9510999dbd32075a7da32a785081894d1185076",
+			"states": 20.0
+		},
+		"sketchfab_flamingo": {
+			"anatomy": "bird",
+			"data_sha256": "f466bca9b5e12b90de3f7009d8a7c6b6ba821ffbb1d2c07c5a5afe6aa8db2f6a",
+			"file": "res://assets/animals/posed/sketchfab_flamingo.dat",
+			"name": "Flamingo",
+			"presets": [
+				"rest",
+				"idle"
+			],
+			"source_sha256": "a38c45c73561553042125a0ad36dcf35db88c37324316f571c9920175a41f36c",
+			"states": 4.0
+		},
+		"sketchfab_giraffe": {
+			"anatomy": "giraffe",
+			"data_sha256": "37bea91784d5697e4a2102cd35baf7350569beb4c7d35487c38639ad1b6a22c6",
+			"file": "res://assets/animals/posed/sketchfab_giraffe.dat",
+			"name": "Giraffe",
+			"presets": [
+				"rest",
+				"walk"
+			],
+			"source_sha256": "7cb636cff13205e4d5fc2178797a1081dc05f5f317c01cdc3cedfa687e3ea45e",
+			"states": 6
+		},
+		"sketchfab_seahorse": {
+			"anatomy": "seahorse",
+			"data_sha256": "3ef476bfbb961145b1d00f323318877a8657eebc1958f18406b11dd2bb14df25",
+			"file": "res://assets/animals/posed/sketchfab_seahorse.dat",
+			"name": "Seahorse",
+			"presets": [
+				"rest",
+				"swim"
+			],
+			"source_sha256": "b0cecffe1b3efeb85fee30dc12837f6fa999b16b0bbf89324324df21d1d98678",
+			"states": 4.0
+		},
+		"snabisch_rabbit": {
+			"anatomy": "lagomorph",
+			"data_sha256": "feb403e40b6b8bdd47bd4629425259ed6681cffac38c83e3edfa9121a85b909a",
+			"file": "res://assets/animals/posed/snabisch_rabbit.dat",
+			"name": "Rabbit",
+			"presets": [
+				"rest",
+				"idle",
+				"alert",
+				"jump",
+				"run",
+				"sit"
+			],
+			"source_sha256": "5d0729424fdba07d063acaa83507b9333e0d8dd938a75f535d27ed1af216821a",
+			"states": 16.0
 		},
 		"toon_cat_toon_cat_free": {
 			"anatomy": "feline",

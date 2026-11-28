@@ -129,17 +129,8 @@ func portrait_snapshot(attributes := true) -> Dictionary:
 
 
 func _head_indices() -> PackedInt32Array:
-	if not _head_active and _profile.portrait.is_empty() and source_info.rig != "gobkit":
+	if not _head_active and _profile.portrait.is_empty():
 		return PackedInt32Array()
-	if source_info.rig == "gobkit":
-		# Toy faces share a shell with the torso. Select the face-shell bones
-		# directly; descending from Spine would also include hands and tail.
-		var face := PackedInt32Array()
-		for name_value: String in _profile.portrait:
-			var index := skeleton.find_bone(name_value)
-			if index >= 0:
-				face.append(index)
-		return _sampler.indices_for_bones(skeleton, face)
 	var roots: Array = [_profile.head]
 	for name_value: String in _profile.portrait:
 		var index := skeleton.find_bone(name_value)

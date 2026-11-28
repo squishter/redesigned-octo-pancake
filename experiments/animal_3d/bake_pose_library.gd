@@ -5,11 +5,14 @@ extends SceneTree
 ##   --attributes-only  refresh static surface attributes, keep the poses
 ##   --repack           rewrite existing files in the current format, keeping
 ##                      their poses exactly (no re-posing)
+##   --only=a,b         bake just these models, keeping every other model's
+##                      file and catalog entry as it is (new or changed rigs)
 
 var out := "res://assets/animals/posed"
 var failures := 0
 var attributes_only := false
 var repack := false
+var only := PackedStringArray()
 
 
 func _initialize() -> void:
@@ -20,13 +23,15 @@ func _initialize() -> void:
 			attributes_only = true
 		if arg == "--repack":
 			repack = true
+		if arg.begins_with("--only="):
+			only = arg.trim_prefix("--only=").split(",")
 	DirAccess.make_dir_recursive_absolute(out)
 	call_deferred("_run")
 
 
 func _run() -> void:
 	var manifest := {"version": 1, "pose_version": 2, "models": {}}
-	if attributes_only or repack:
+	if attributes_only or repack or not only.is_empty():
 		manifest = JSON.parse_string(FileAccess.get_file_as_string(out.path_join("catalog.json")))
 	manifest.format = AnimalPoseData.VERSION
 	if repack:
@@ -45,6 +50,8 @@ func _run() -> void:
 		quit()
 		return
 	for id: String in AnimalPoseLibrary.model_ids():
+		if not only.is_empty() and id not in only:
+			continue
 		var animal := AnimalPoseLibrary.spawn(root, id)
 		var static_data := animal.snapshot()
 		static_data.erase("vertices")
@@ -65,7 +72,7 @@ func _run() -> void:
 		var states := []
 		for preset: String in animal.available_poses():
 			var samples := [[12, 0.25], [81, 0.25]]
-			if preset in ["walk", "run", "trot", "gallop", "jump"]:
+			if preset in ["walk", "run", "trot", "gallop", "jump", "flap", "take_off", "land"]:
 				samples.append_array([[12, 0.125], [81, 0.625]])
 			for sample: Array in samples:
 				var record := animal.pose(preset, sample[0], 0.75, {"phase": sample[1]})

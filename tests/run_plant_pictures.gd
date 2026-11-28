@@ -461,6 +461,11 @@ func _game() -> void:
 			"animal_mesh": {"species": "Horse (Farm)", "pose": "gallop", "camera": "side"}}}) == "Horse, galloping",
 			"animals are named with their pose")
 	_check(GemCatalog.picture_subject({"source": {"kind": "mandala", "variant": "animal_mesh",
+			"animal_mesh": {"species": "Albatross", "pose": "glide", "camera": "side_left"}}}) == "Albatross, gliding",
+			"birds are named with their flight pose")
+	for preset: String in ["hop", "flap", "glide", "take_off", "land", "peck", "crow", "sleep", "preen", "call", "shake"]:
+		_check(GemCatalog.ANIMAL_POSES.has(preset), "pose %s has a name" % preset)
+	_check(GemCatalog.picture_subject({"source": {"kind": "mandala", "variant": "animal_mesh",
 			"animal_mesh": {"species": "Fox", "pose": "sit", "camera": "head_left"}}}) == "Fox portrait",
 			"head views are portraits")
 	_check(GemCatalog.picture_subject({"source": {"kind": "mandala", "variant": "snowflake"}}) == "Snowflake",
