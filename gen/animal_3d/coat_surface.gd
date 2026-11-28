@@ -65,8 +65,6 @@ static func capture(animal: AnimalPoseModel) -> Dictionary:
 		for word in ["eye", "pupil", "tongue", "teeth", "tusk", "horn", "antler", "claw"]:
 			if word in name_value:
 				feature_bones.append(bone)
-		if animal.source_info.rig == "gobkit" and "mouth" in name_value:
-			feature_bones.append(bone)
 	for index in animal._sampler.indices_for_bones(animal.skeleton, feature_bones):
 		protect[index] = 1
 	var hooves := (

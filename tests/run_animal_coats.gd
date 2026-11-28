@@ -37,7 +37,7 @@ func _run() -> void:
 		"dog rejects natural zebra coat"
 	)
 	_check(
-		AnimalSurfaceCoat.make("gobkit_shark", "tabby", 1) == null, "fish rejects feline markings"
+		AnimalSurfaceCoat.make("ultimate_horse", "tabby", 1) == null, "horse rejects feline markings"
 	)
 	_check(
 		AnimalSurfaceCoat.make("ultimate_husky", "stripes", 1, NAN) == null,
@@ -60,7 +60,7 @@ func _run() -> void:
 			_check(p.is_finite(), id + " finite rest coordinates")
 		for name_value: String in AnimalSurfaceCoat.available(id):
 			styles[name_value] = true
-		var style := "stripes" if id.begins_with("gobkit") else AnimalSurfaceCoat.available(id)[1]
+		var style: String = AnimalSurfaceCoat.available(id)[1]
 		_project(animal, style, "three_quarter_left")
 		if "head_front" in AnimalCameraPresets.available(animal):
 			_project(animal, "petals", "head_front")
@@ -98,7 +98,7 @@ func _run() -> void:
 		JSON.stringify(
 			{
 				"failures": failures,
-				"models": 37,
+				"models": AnimalPoseLibrary.model_ids().size(),
 				"projection_cases": cases,
 				"styles": styles.keys(),
 				"cases": reports
@@ -212,15 +212,17 @@ func _pipeline() -> void:
 	)
 	_check(changed.mask != lines.mask, "coat seed changes marking boundaries")
 	_check(lines.mandala.animal_mesh.model == "ultimate_husky", "mesh provenance in source")
-	var toys := 0
 	var recent := []
-	for seed_value in 400:
+	for seed_value in 40:
 		var rng := RandomNumberGenerator.new()
 		rng.seed = seed_value
 		var picked := AnimalMeshGenerator.pick_model(rng, recent)
-		toys += int(AnimalMeshGenerator.is_toy(picked))
+		_check(not picked.begins_with("gobkit_"), "retired toy meshes are never picked")
+		_check(
+			recent.slice(maxi(0, recent.size() - 3)).all(func(r): return r.model != picked),
+			"seeded pick skips the last three animals"
+		)
 		recent.append({"model": picked})
-	_check(toys >= 20 and toys <= 65, "toy meshes are about 1 in 10 seeded animals (%d/400)" % toys)
 	var collage := PictureSources.mandala_collage(7721, opts, lines)
 	_check(not collage.slots.is_empty(), "patterned animal produces playable collage slots")
 	_check(collage.source.animal_mesh.coat.style == "spots", "coat provenance reaches saved puzzle")

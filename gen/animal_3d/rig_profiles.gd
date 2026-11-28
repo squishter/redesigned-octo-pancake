@@ -81,20 +81,6 @@ static func get_profile(kind: String) -> Dictionary:
 						start >= 14
 					)
 				)
-		"gobkit":
-			p.merge(
-				{
-					"body": "Hips",
-					"spine": ["Spine"],
-					"head": "Head",
-					"tail": ["Tail"],
-					"ears": ["LeftEar", "RightEar"],
-					"look_limit": 10.0,
-					"portrait":
-					["Spine", "Head", "Mouth", "LeftEar", "RightEar", "LeftEye", "RightEye"]
-				},
-				true
-			)
 		"toon_cat":
 			p.merge(
 				{

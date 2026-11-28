@@ -19,7 +19,6 @@ License links: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/),
 
 | Files | Required credit / source | License | Changes and limitations |
 | --- | --- | --- | --- |
-| `models/gobkit_*.glb` (10 animals) | Gobkit / Alsomind Tech Co., Ltd., [original repository](https://github.com/Ariescar/gobkit-free-assets) | CC0 1.0 | Unchanged. Coarse, rounded toy style. One baked track: idle frames 0–29, attack 30–59, death 60–89, walk 90–119 at 24 fps. `Red` is the source's name (visually a red panda). |
 | `models/toon_cat_toon_cat_free.glb` | “Toon Cat FREE” by Omabuarts Studio, [source](https://sketchfab.com/3d-models/toon-cat-free-b2bd1ee7858444bda366110a2d960386) | CC BY 4.0 | Unchanged source GLB. One combined animation track. |
 | `models/tuxedo_cat_tuxedo_cat.glb` | “Tuxedo Cat Animated 2.0” by DreamNoms, [source](https://sketchfab.com/3d-models/tuxedo-cat-animated-20-783fcb78b55b4394a212c2b6392e1113) | CC BY 4.0 | Lossless GLB packaging; planar UV added only to previously unmapped EyeRims. Six clips including walk and sit transitions. |
 | `models/shepherd_shepherd.glb` | “German Shepard” by Quaternius, [Poly Pizza source](https://poly.pizza/m/Hssa6NPc6W) | CC BY 3.0 as distributed | Unchanged. 22 clips. Includes backpack/camping gear; remove accessories before using as an ordinary dog silhouette. |

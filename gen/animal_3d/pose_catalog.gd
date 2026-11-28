@@ -5,7 +5,7 @@ extends RefCounted
 
 
 static func anatomy(id: String) -> String:
-	if id in AnimalCustomPoses.CANINES or id == "gobkit_corgi":
+	if id in AnimalCustomPoses.CANINES:
 		return "canine"
 	if id in AnimalCustomPoses.FELINES:
 		return "feline"
@@ -23,12 +23,6 @@ static func anatomy(id: String) -> String:
 		return "porcine"
 	if id == "daydaze_elephant":
 		return "elephant"
-	if id == "gobkit_bat":
-		return "bat"
-	if id in ["gobkit_anglerfish", "gobkit_shark"]:
-		return "fish"
-	if id == "gobkit_jellyfish":
-		return "jellyfish"
 	return "other"
 
 
@@ -82,31 +76,7 @@ static func build(animal, player: AnimationPlayer) -> Dictionary:
 				"origin": "authored",
 				"grounding": "authored" if action else "surface"
 			}
-		if animal.source_info.rig == "gobkit":
-			for clip in clips:
-				if clip == "RESET" or player.get_animation(clip).length < 119.0 / 24:
-					continue
-				poses.idle = {
-					"clip": clip,
-					"start": 0.0,
-					"end": 29.0 / 24,
-					"origin": "authored",
-					"grounding": "surface"
-				}
-				var motion := (
-					"fly"
-					if kind == "bat"
-					else "swim" if kind == "fish" else "drift" if kind == "jellyfish" else "walk"
-				)
-				poses[motion] = {
-					"clip": clip,
-					"start": 90.0 / 24,
-					"end": 119.0 / 24,
-					"origin": "authored",
-					"grounding": "authored"
-				}
-				break
-		elif animal.source_info.rig == "toon_cat":
+		if animal.source_info.rig == "toon_cat":
 			for clip in clips:
 				if clip != "RESET":
 					poses.source = {

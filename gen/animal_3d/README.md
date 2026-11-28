@@ -1,9 +1,9 @@
 # Sourced animal posing
 
 The main app's Animal collage and Animal diamond-kit pictures now use these
-37 sourced meshes, posed and projected with seeded surface coats. The source
+27 sourced meshes, posed and projected with seeded surface coats. The source
 GLBs, licenses and hashes live under `assets/animals/`. The pose studio supports
-live rig editing; puzzle generation uses a compressed library of 700 reviewed
+live rig editing; puzzle generation uses a compressed library of 628 reviewed
 pose variants so it can run entirely on the app's background thread.
 
 ## Coats and puzzle generation
@@ -61,10 +61,10 @@ var kit_image := PictureSources.mandala_image(42, {"theme": "sunset"}, lines)
 
 Optional controls: `model`, `pose`, `camera`, `coat`, `coat_seed`, `coat_scale`
 (0.5–1.8), `coat_mode` (`mixed`, `natural`, `decorative`), and `recent` model
-records. Unspecified choices are seeded. A seeded model is one of the ten
-caricature Gobkit "toy" meshes (`AnimalMeshGenerator.is_toy`) only one time in
-ten (`TOY_CHANCE`); the rest come from the 27 lifelike meshes. Mesh, pose and camera eligibility remain
-enforced. The saved `animal_mesh` metadata includes the source/model-data hashes,
+records. Unspecified choices are seeded from the 27 meshes. The ten caricature
+Gobkit "toy" meshes were retired; a saved replay that names one falls back to a
+seeded model (saved puzzles keep their whole picture). Mesh, pose and camera
+eligibility remain enforced. The saved `animal_mesh` metadata includes the source/model-data hashes,
 pose recipe and coat version/seed/scale. Passing that metadata back as options
 reproduces the same picture, including after a JSON round trip. Collages and
 kits both retain it. The old `animal` variant remains available for older designs;
@@ -97,7 +97,7 @@ Each state stores 16-bit posed positions and eligible camera frames. Positions a
 stored once per distinct point, because low-poly meshes split each corner per face.
 A remap table expands them to every vertex. Normals, atlas UVs and CoatFlow are
 omitted because the unlit projector does not read them. Two seeded mutator variants cover every one
-of the 274 model/preset combinations; locomotion and jump clips also include
+of the 244 model/preset combinations; locomotion and jump clips also include
 additional phases. Live arbitrary posing remains available through the API
 below. Updating a rig or adding poses requires rebaking the production library:
 
@@ -109,12 +109,12 @@ godot --headless -s res://experiments/animal_3d/bake_pose_library.gd -- --attrib
 godot --headless -s res://experiments/animal_3d/bake_pose_library.gd -- --repack
 ```
 
-The frozen data is about 7.8 MiB, down from 41 MiB in format 1. Quantization moves
+The frozen data is about 7.4 MiB, down from 41 MiB in format 1. Quantization moves
 line-art edges by under a pixel. Android export presets include these arrays and
 the asset credits/licenses. They exclude the source models in
 `assets/animals/models/`, which are used only by live posing in the studio, tests
 and the bake script. The exported resource pack is tested by loading all
-37 datasets, checking their hashes, and generating line art without source scenes.
+27 datasets, checking their hashes, and generating line art without source scenes.
 Android device timing remains to be profiled; the runtime projection is 320 px
 before vector paths are rasterized at the app's requested puzzle resolution.
 
@@ -145,12 +145,11 @@ solves a custom recipe, then adds deterministic variations. Amount is clamped to
 pose. Reapplying the same request resets the entire source pose first, including
 node transforms and morph weights, so changes never accumulate.
 
-There are 274 model/preset combinations across 24 pose names. Eligibility uses
+There are 244 model/preset combinations across 21 pose names. Eligibility uses
 both the animal's anatomy and its particular rig, not just shared bone names:
 
 - Detailed canines: custom sitting, lying down, play bow, stretch and looking
-  back. The coarse legacy dog omits sitting; Gobkit's single-segment Corgi legs
-  retain their authored poses rather than receiving folded-leg recipes.
+  back. The coarse legacy dog omits sitting.
 - Felines: crouch, stretch and looking back; lying down on the legacy and Toon
   Cat rigs. Tuxedo Cat uses its authored sit. Lying down is withheld on Tuxedo Cat
   and the lion cub because their deep folds do not deform cleanly.
@@ -158,10 +157,9 @@ both the animal's anatomy and its particular rig, not just shared bone names:
   Authored gallop, jump, landing and kick are exposed only where matching source
   clips exist. Airborne frames retain their source clearance above the floor.
 - Other source actions include idle, alert, walk, run, graze, eat, head low and
-  headbutt. Headbutts are restricted to bovines and cervids. Fish swim, bats fly
-  and jellyfish drift.
+  headbutt. Headbutts are restricted to bovines and cervids.
 
-Gobkit's published frame ranges are selected from its combined track. Toon Cat
+Toon Cat
 exposes its unidentified combined track as `source`. All models offer `rest`;
 the elephant samples an authored neutral frame because its imported bind pose
 folds its head backward. Death and hit reactions are excluded. A pose remains
@@ -213,8 +211,7 @@ Three additional presets crop the front of the head: `head_front`,
 `head_front_close`, `head_front_high`. They follow the posed head and frame ears,
 horns and trunk. `portrait_snapshot()` isolates the weighted head triangles and
 preserves their UVs; the studio and CPU preview use that geometry so legs/torso
-cannot appear behind the face. Fused Gobkit faces use their face-shell weights,
-excluding limb and tail bones. The Labrador uses the shared head/jaw parent for
+cannot appear behind the face. The Labrador uses the shared head/jaw parent for
 head gestures, so both halves of its mouth follow the pose.
 Head crops require a usable quadruped/bird head region and are withheld when a
 look-back pose obscures the face.
@@ -294,7 +291,7 @@ godot --headless --main-pack /tmp/animal-surfaces.pck \
   -s "$PWD/tests/run_animal_pack.gd"
 ```
 
-The runtime checks cover all 37 models and every advertised preset: seeded mesh
+The runtime checks cover all 27 models and every advertised preset: seeded mesh
 variation at a fixed animation phase, exact repeatability after another seed,
 zero-strength identity, no limb stretching/scaling, UV/topology preservation,
 contact/joint limits, floor alignment, frozen poses across frames, morph handling
@@ -308,7 +305,7 @@ diagonal trot contacts and 17 gait phases with/without variation on every equine
 `snapshot()` uses reference CPU skinning, including up to eight weights, morph
 targets, and rigid bone attachments. Vertices and normals use this node's local
 Y-up space; UVs stay attached to the imported skin. Sampling is useful for bounds,
-tests and projection. Coat checks cover all 37 animals, all 23 styles, natural
+tests and projection. Coat checks cover all 27 animals, all 23 styles, natural
 eligibility, deformation-invariant coordinates/UVs, body/head projections, closed
 paint regions and family separation. They also check unlit flat paint and exact,
 seed-independent lattice periodicity for every decorative coat. Seamless wrapping

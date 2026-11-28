@@ -83,8 +83,7 @@ func _run() -> void:
 				"toon_cat_toon_cat_free",
 				"tuxedo_cat_tuxedo_cat",
 				"daydaze_lion",
-				"daydaze_elephant",
-				"gobkit_corgi"
+				"daydaze_elephant"
 			]
 		):
 			_export_review(animal)
@@ -128,14 +127,6 @@ func _eligibility(animal: AnimalPoseModel) -> void:
 		_check(kind == "feline", animal.model_id + " crouching anatomy")
 	if "headbutt" in choices:
 		_check(kind in ["bovine", "cervid"], animal.model_id + " headbutt anatomy")
-	if "swim" in choices:
-		_check(kind == "fish", animal.model_id + " swimming anatomy")
-	if "fly" in choices:
-		_check(kind == "bat", animal.model_id + " flight anatomy")
-	if animal.model_id == "gobkit_corgi":
-		_check(
-			"sit" not in choices, "single-segment corgi legs do not receive folded sitting recipe"
-		)
 	if kind in ["equine", "bovine", "cervid"]:
 		_check(animal.pose("play_bow").is_empty(), animal.model_id + " rejects canine bow")
 
@@ -178,7 +169,7 @@ func _portrait_attributes(animal: AnimalPoseModel) -> void:
 func _studio_preview() -> void:
 	var studio: Variant = load("res://tools/animal_pose_studio.tscn").instantiate()
 	root.add_child(studio)
-	for id in ["ultimate_husky", "daydaze_elephant", "gobkit_corgi"]:
+	for id in ["ultimate_husky", "daydaze_elephant", "farm_pug"]:
 		for index in studio._models.item_count:
 			if studio._models.get_item_metadata(index) == id:
 				studio._models.select(index)
