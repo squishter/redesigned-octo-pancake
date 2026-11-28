@@ -222,7 +222,9 @@ static func _marks(labels: PackedInt32Array, size: int) -> Array:
 						(Vector2(best % size, best / size) + Vector2.ONE * 0.5) * (2.0 / size)
 						- Vector2.ONE
 					),
-					"family": labels[best]
+					"family": labels[best],
+					# Inscribed radius in unit space: how roomy the area is for stones.
+					"depth": distance[best] * 2.0 / size
 				}
 			)
 	return marks

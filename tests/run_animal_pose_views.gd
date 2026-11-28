@@ -127,6 +127,16 @@ func _eligibility(animal: AnimalPoseModel) -> void:
 		_check(kind == "feline", animal.model_id + " crouching anatomy")
 	if "headbutt" in choices:
 		_check(kind in ["bovine", "cervid"], animal.model_id + " headbutt anatomy")
+	for bird_pose in AnimalPoseCatalog.BIRD_CLIPS:
+		if bird_pose in choices:
+			_check(kind == "bird", animal.model_id + " " + bird_pose + " is a bird pose")
+	if kind == "bird":
+		_check(AnimalSurfaceCoat.available(animal.model_id) == PackedStringArray(["source"]), "birds keep plumage")
+	if kind in ["bird", "fowl"]:
+		_check(not ("head_front" in AnimalCameraPresets.available(animal)), "no bird head crops")
+	if animal.source_info.get("airborne_only", false):
+		for grounded in ["idle", "walk", "hop"]:
+			_check(grounded not in choices, animal.model_id + " offers no perched " + grounded)
 	if kind in ["equine", "bovine", "cervid"]:
 		_check(animal.pose("play_bow").is_empty(), animal.model_id + " rejects canine bow")
 

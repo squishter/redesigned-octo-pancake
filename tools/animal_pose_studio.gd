@@ -238,9 +238,13 @@ func _load_model() -> void:
 			"stretch": "Stretching",
 			"look_back": "Looking back",
 			"crouch": "Crouching",
-			"swim": "Swimming",
-			"fly": "Flying",
-			"drift": "Drifting"
+			"hop": "Hopping",
+			"flap": "Flapping",
+			"glide": "Gliding",
+			"take_off": "Taking off",
+			"land": "Landing",
+			"peck": "Pecking",
+			"crow": "Crowing"
 		},
 		true
 	)

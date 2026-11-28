@@ -16,7 +16,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	_check(AnimalPoseLibrary.model_ids().size() == 27, "complete roster")
+	_check(AnimalPoseLibrary.model_ids().size() == 32, "complete roster")
 	_check(AnimalPoseLibrary.spawn(null, "ultimate_fox") == null, "missing parent rejected")
 	_check(AnimalPoseLibrary.spawn(root, "missing") == null, "unknown model rejected")
 	_check(AnimalPoseLibrary.spawn(root, "ultimate_fox", NAN) == null, "nonfinite height rejected")

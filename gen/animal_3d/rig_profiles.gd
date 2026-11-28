@@ -81,6 +81,35 @@ static func get_profile(kind: String) -> Dictionary:
 						start >= 14
 					)
 				)
+		"m2m_bird":
+			# Mesh2Motion's bird rig. Legs keep their authored stance: the
+			# leg chain has an ankle between the lower leg and the foot.
+			p.merge(
+				{
+					"body": "hips",
+					"spine": ["spine_0", "spine_1", "spine_2"],
+					"neck": ["spine_3"],
+					"head": "head",
+					"tail": ["tail_1", "tail_2", "tail_3"],
+					"look_limit": 12.0
+				},
+				true
+			)
+		"kelgar_rooster", "kelgar_hen":
+			# Kelgar poultry (CC0). Legs keep their authored stance; the
+			# rigs drive them through IK controllers baked into the clips.
+			var hen := kind == "kelgar_hen"
+			p.merge(
+				{
+					"body": "Hip",
+					"spine":
+					["Backbone", "Bone.003"] if hen else ["Backbone", "Backbone.001"],
+					"neck": ["Bone.004"] if hen else ["Backbone.002"],
+					"head": "Head" if hen else "Skull",
+					"look_limit": 12.0
+				},
+				true
+			)
 		"toon_cat":
 			p.merge(
 				{

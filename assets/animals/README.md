@@ -1,6 +1,6 @@
 # Sourced animals
 
-27 skinned/rigid GLB assets for the runtime posing library in `gen/animal_3d/`.
+32 skinned/rigid GLB assets for the runtime posing library in `gen/animal_3d/`.
 The core Quaternius models are CC0; additional models retain their individual
 CC0/CC BY licenses. Read CREDITS.md and licenses/ before redistribution.
 Source hashes, revisions and modifications are recorded in the experiment's

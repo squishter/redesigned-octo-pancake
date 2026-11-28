@@ -75,6 +75,9 @@ var _portrait := false
 
 static func available(model_id: String, mode := "all") -> PackedStringArray:
 	var kind := AnimalPoseCatalog.anatomy(model_id)
+	if kind == "bird":
+		# Body-chart lattices swirl across folded wings; plumage reads best.
+		return PackedStringArray(["source"])
 	var natural: Array = NATURAL.get(kind, ["source"]).duplicate()
 	if model_id == "farm_zebra":
 		natural = ["source", "zebra"]

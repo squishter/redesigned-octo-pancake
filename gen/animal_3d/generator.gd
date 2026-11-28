@@ -16,9 +16,37 @@ static func pick_model(rng: RandomNumberGenerator, recent: Array = []) -> String
 	return choices[rng.randi_range(0, choices.size() - 1)]
 
 
+## A seeded pick is retried with derived seeds until it has at least MIN_AREAS
+## paintable areas roomy enough for stones (inscribed radius MIN_DEPTH in unit
+## space; specks of a photo texture vanish at puzzle scale), so a plain coat on
+## a close crop or a bird in plain plumage doesn't make a near-empty puzzle. Options that pin a choice (as a saved
+## replay does) are never retried, so replays regrow exactly.
+const MIN_AREAS := 5
+const MIN_DEPTH := 0.02
+const ATTEMPTS := 6
+const PINNING := ["model", "pose", "pose_record", "camera", "coat"]
+
+
 static func generate(seed_value: int, options: Dictionary = {}) -> Dictionary:
+	var design := _attempt(seed_value, seed_value, options)
+	if PINNING.any(func(key: String) -> bool: return options.has(key)):
+		return design
+	var attempt := 1
+	while attempt < ATTEMPTS and not design.is_empty() and roomy_areas(design) < MIN_AREAS:
+		design = _attempt(seed_value, seed_value * 31 + attempt * 7919, options)
+		attempt += 1
+	return design
+
+
+static func roomy_areas(design: Dictionary) -> int:
+	return design.marks.filter(func(mark: Dictionary) -> bool: return mark.depth >= MIN_DEPTH).size()
+
+
+## One seeded try. `pick_seed` drives every hidden choice (and the default coat
+## seed, which the saved coat record keeps); the picture keeps `seed_value`.
+static func _attempt(seed_value: int, pick_seed: int, options: Dictionary) -> Dictionary:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = seed_value
+	rng.seed = pick_seed
 	var id: String = options.get("model", "")
 	if id not in CATALOG.data.models:
 		id = pick_model(rng, options.get("recent", []))
@@ -71,7 +99,7 @@ static func generate(seed_value: int, options: Dictionary = {}) -> Dictionary:
 	var coat := AnimalSurfaceCoat.make(
 		id,
 		style,
-		options.get("coat_seed", coat_record.get("seed", seed_value)),
+		options.get("coat_seed", coat_record.get("seed", pick_seed)),
 		options.get("coat_scale", coat_record.get("scale", 1.0))
 	)
 	if coat != null:

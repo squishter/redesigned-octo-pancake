@@ -216,6 +216,48 @@
       "coat_flow": false,
       "sha256": "7c6e8721df9cbd104355c303c70344d002285d0a2979867599d0ae794da35604",
       "display_name": "Tuxedo cat"
+    },
+    "m2m_gull": {
+      "scene": "res://assets/animals/models/m2m_gull.glb",
+      "rig": "m2m_bird",
+      "locomotion": "bird",
+      "coat_flow": false,
+      "sha256": "3ce1387eaa61b43bce606a9aba3fb34a907c9c7b594151ee15ea859e9b0ea8b8",
+      "display_name": "Gull"
+    },
+    "m2m_eagle": {
+      "scene": "res://assets/animals/models/m2m_eagle.glb",
+      "rig": "m2m_bird",
+      "locomotion": "bird",
+      "coat_flow": false,
+      "sha256": "cdbde4e0738bfd95b079ff5f0a406957e39c7c130f259529d7a49d0321572147",
+      "display_name": "Bald eagle",
+      "airborne_only": true
+    },
+    "kelgar_rooster": {
+      "scene": "res://assets/animals/models/kelgar_rooster.glb",
+      "rig": "kelgar_rooster",
+      "locomotion": "bird",
+      "coat_flow": false,
+      "sha256": "9a0e44a0a1a5eb0c12bc8e0cbd5f5fbacafa60ae9133b2ff4412f6842eb75215",
+      "display_name": "Rooster"
+    },
+    "kelgar_hen": {
+      "scene": "res://assets/animals/models/kelgar_hen.glb",
+      "rig": "kelgar_hen",
+      "locomotion": "bird",
+      "coat_flow": false,
+      "sha256": "10c47d24532e7cb811f201d0c4b5b36c2921187a3e3b1d8496c2d8e81d0aa14e",
+      "display_name": "Hen"
+    },
+    "m2m_albatross": {
+      "scene": "res://assets/animals/models/m2m_albatross.glb",
+      "rig": "m2m_bird",
+      "locomotion": "bird",
+      "coat_flow": false,
+      "sha256": "a7a0424884598be1a38ac9356b9a292c367803f612d7ead579db58c4f4dab937",
+      "display_name": "Albatross",
+      "airborne_only": true
     }
   }
 }

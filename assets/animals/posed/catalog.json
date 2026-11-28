@@ -161,6 +161,83 @@
 			"source_sha256": "2aeaa23e4fefede778f754c953bc7009650dbf6b6c617055ae771d303516dab8",
 			"states": 20.0
 		},
+		"kelgar_hen": {
+			"anatomy": "fowl",
+			"data_sha256": "d9c12a3d19a62d3771ace63ff352477169ebf4e8668338b6372d43b3ad85732a",
+			"file": "res://assets/animals/posed/kelgar_hen.dat",
+			"name": "Hen",
+			"presets": [
+				"rest",
+				"peck",
+				"idle",
+				"walk"
+			],
+			"source_sha256": "10c47d24532e7cb811f201d0c4b5b36c2921187a3e3b1d8496c2d8e81d0aa14e",
+			"states": 10.0
+		},
+		"kelgar_rooster": {
+			"anatomy": "fowl",
+			"data_sha256": "920c5c85fe458cd76b76a5d7dd9d6a12be8552e595b191c426f182a68bb9d6ef",
+			"file": "res://assets/animals/posed/kelgar_rooster.dat",
+			"name": "Rooster",
+			"presets": [
+				"rest",
+				"idle",
+				"peck",
+				"crow",
+				"walk"
+			],
+			"source_sha256": "9a0e44a0a1a5eb0c12bc8e0cbd5f5fbacafa60ae9133b2ff4412f6842eb75215",
+			"states": 12.0
+		},
+		"m2m_albatross": {
+			"anatomy": "bird",
+			"data_sha256": "fdee7bb2a4ec052a7d4655860879deced6e8034e87281476881613cda0650bdd",
+			"file": "res://assets/animals/posed/m2m_albatross.dat",
+			"name": "Albatross",
+			"presets": [
+				"rest",
+				"flap",
+				"glide",
+				"land",
+				"take_off"
+			],
+			"source_sha256": "a7a0424884598be1a38ac9356b9a292c367803f612d7ead579db58c4f4dab937",
+			"states": 16
+		},
+		"m2m_eagle": {
+			"anatomy": "bird",
+			"data_sha256": "53dea2f97c266b6cf1aad0135e5e4a706d1aa1921fd31a74d3e9fee956cb31f2",
+			"file": "res://assets/animals/posed/m2m_eagle.dat",
+			"name": "Bald eagle",
+			"presets": [
+				"rest",
+				"flap",
+				"glide",
+				"land",
+				"take_off"
+			],
+			"source_sha256": "cdbde4e0738bfd95b079ff5f0a406957e39c7c130f259529d7a49d0321572147",
+			"states": 16.0
+		},
+		"m2m_gull": {
+			"anatomy": "bird",
+			"data_sha256": "a9c196478085aaadb63213f7ac5bc2092dec2a33e623c0b2b9011060b43f3f7f",
+			"file": "res://assets/animals/posed/m2m_gull.dat",
+			"name": "Gull",
+			"presets": [
+				"rest",
+				"flap",
+				"glide",
+				"hop",
+				"idle",
+				"land",
+				"take_off",
+				"walk"
+			],
+			"source_sha256": "3ce1387eaa61b43bce606a9aba3fb34a907c9c7b594151ee15ea859e9b0ea8b8",
+			"states": 24.0
+		},
 		"shepherd_shepherd": {
 			"anatomy": "canine",
 			"data_sha256": "f4fe69f16b82732a81c8d022f5dfe2fbe7ecf27c82d646c87946e79d6ca3fe68",

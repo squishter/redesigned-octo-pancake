@@ -60,7 +60,7 @@ func _run() -> void:
 			_check(p.is_finite(), id + " finite rest coordinates")
 		for name_value: String in AnimalSurfaceCoat.available(id):
 			styles[name_value] = true
-		var style: String = AnimalSurfaceCoat.available(id)[1]
+		var style: String = AnimalSurfaceCoat.available(id)[-1]
 		_project(animal, style, "three_quarter_left")
 		if "head_front" in AnimalCameraPresets.available(animal):
 			_project(animal, "petals", "head_front")

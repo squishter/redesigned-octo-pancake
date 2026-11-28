@@ -1,8 +1,9 @@
 # Bird meshes: sourcing notes
 
-Reviewed 2026-11-28. Not yet wired into the game; this records the chosen
-source and the per-mesh pose decisions for whoever adds birds (use the
-`add-picture-source` checklist and the frozen-pose bake in `README.md`).
+Reviewed 2026-11-28. The gull (`m2m_gull`, from the base `model.glb`) and the
+bald eagle (`m2m_eagle`) are in the game; see `gen/animal_3d/README.md` for
+how birds are posed, coated and framed. `prepare_birds.py` rebuilds their
+GLBs from Mesh2Motion's files.
 
 ## Chosen source: Mesh2Motion bird rig
 
@@ -25,6 +26,10 @@ The bind pose is a T-pose with the wings spread flat.
 Clips are separate skeleton-only GLBs, 24 fps: Idle (perched), Walk, Hop,
 Flap, Glide, Take_Off, Land, Rest Pose, Death. Exclude Death and Rest Pose
 (the T-pose).
+
+The clips key every bone's translation at the base gull's bone lengths. The
+eagle's wing bones are up to 0.43 units longer, so `prepare_birds.py` keeps
+only rotation channels (plus the hips translation for flight height).
 
 The GLBs use `EXT_meshopt_compression` and quantized attributes, which Godot
 4.7 rejects. Decode them like the Daydaze models:
@@ -62,16 +67,49 @@ on top of the clips and rejected:
 A convincing folded eagle wing needs hand-authored poses (Blender) or a
 narrower-winged eagle mesh. Until then, offer only flight poses for the eagle.
 
-## Not covered by any free source found
+Packaging (`prepare_birds.py`) later showed that the clips also key every
+bone's translation at the gull's bone lengths; with rotations only, the eagle
+keeps its true proportions, but its perched wings still drape the same way.
 
+## Kelgar rooster and hen (in the game)
+
+CC0 by Čestmír Dammer (OpenGameArt "Rooster (Animated)" and "Chicken
+(animated)"), from the [cc0-monsters mirror](https://github.com/oosawak/cc0-monsters),
+which keeps converted GLBs and the original zips and records each item's CC0
+page. The conversions keep rigs, clips and UVs but lost the diffuse textures;
+`prepare_farm_birds.py` re-attaches them and drops the hen's stray unskinned
+helper body. About 3,400 triangles each. Clips used: idle, walk, peck
+(Eating/Pecking1 or Pecking.001) and crow (the rooster's Screaming).
+
+## Candidates checked and rejected (cc0-monsters mirror)
+
+- Raven (OpenGameArt "raven-0", CC0, 1,190 triangles, fly/stand clips): the
+  conversion's skinning is broken; the standing pose is mangled.
+- Quaternius eagle (Animal Pack Vol.2, CC0): the converted perched pose is
+  broken, materials have no colors, and an eagle is already in the game.
+- Yellow-billed shrike (CC0, 996 triangles, textured UVs): rigged with 65
+  bones but no clips. Usable only with hand-made or procedural poses; a good
+  lead for a small songbird later.
+- Two generic birds (5-low-poly-animals, 158 triangles; bird-basemesh, no
+  rig): too crude or unrigged.
+
+## Still wanted, not found as free rigged models
+
+- **Albatross, cardinal and other songbirds, parrots, owls, ducks, swans.**
+  Searches of GitHub-hosted CC0/CC-BY assets found none rigged with clips.
+  Poly.pizza, OpenGameArt, Sketchfab and Kenney could not be searched
+  directly (blocked from the session); they are the next places to look.
+- **Albatross (done, derived):** `make_albatross.py` turns the gull into an
+  albatross (wings 1.7x longer beyond the shoulder and narrower, dark upper
+  wings, pink bill and feet). It flies well; perched, its long wings drape like
+  the eagle's, so it is `airborne_only` too.
 - **Swimming** (duck, swan, gull on water): no CC0/CC-BY clip found. It would
   need a procedural recipe: body level at a waterline, legs tucked, wings
   folded, cropped at the water. That suits the gull, whose wings fold cleanly.
 
-## Other leads (not checked; their sites were blocked from the session)
+## Other leads
 
-- Quaternius CC0 eagle in "Animated Animales Low Poly" (OpenGameArt) and a
-  Quaternius CC0 pigeon on poly.pizza. Closest to the main roster's style.
+- Quaternius CC0 pigeon on poly.pizza, closest to the main roster's style.
 - A CC0 rigged, untextured pigeon on OpenGameArt.
 - Sketchfab CC-BY birds (a low-poly bird and a swan); licenses and clip lists
   unconfirmed.
