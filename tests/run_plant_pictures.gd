@@ -450,3 +450,19 @@ func _game() -> void:
 	_check(kit["kind"] == "kit" and kit["source"]["variant"] == "plant_mesh"
 			and kit["source"]["plant_mesh"]["recipe"]["seed"] == 4242, "a plant kit keeps the plant's recipe")
 	_check(GemCatalog.puzzle_title({"type": "kit", "picture": "plant"}) == "Plant diamond kit", "plant kits are named")
+	# What the picture shows: a plant's flower, an animal's species and pose,
+	# else the kind of picture; new puzzles keep it in their meta.
+	var shows := GemCatalog.picture_subject(kit)
+	_check(shows != "" and shows != "Plant", "a plant kit is named for its flower: " + shows)
+	_check(SaveStore.puzzle_meta(kit, "p1", 0).get("subject", "") == shows, "a new puzzle keeps what it shows")
+	_check(GemCatalog.picture_subject({"source": {"kind": "mandala", "variant": "plant_mesh",
+			"plant_mesh": {"flower": "bell", "pose": "nodding"}}}) == "Nodding bellflower", "plant names read naturally")
+	_check(GemCatalog.picture_subject({"source": {"kind": "mandala", "variant": "animal_mesh",
+			"animal_mesh": {"species": "Horse (Farm)", "pose": "gallop", "camera": "side"}}}) == "Horse, galloping",
+			"animals are named with their pose")
+	_check(GemCatalog.picture_subject({"source": {"kind": "mandala", "variant": "animal_mesh",
+			"animal_mesh": {"species": "Fox", "pose": "sit", "camera": "head_left"}}}) == "Fox portrait",
+			"head views are portraits")
+	_check(GemCatalog.picture_subject({"source": {"kind": "mandala", "variant": "snowflake"}}) == "Snowflake",
+			"generated pictures are named for their kind")
+	_check(GemCatalog.picture_subject({"source": {"kind": "photo"}}) == "Your photo", "photos are named")

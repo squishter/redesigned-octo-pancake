@@ -56,13 +56,20 @@ func _set_confirmation(confirming: bool) -> void:
 	_confirming = confirming
 	title_label.text = "Restart this puzzle?" if confirming else GemCatalog.puzzle_title(_puzzle)
 	subtitle_label.text = ("This will clear the placed gems and return the picture to your studio."
-		if confirming else CompletedPuzzles.color_name(_puzzle))
+		if confirming else _about())
 	_admire.visible = not confirming
 	_recolor.visible = not confirming
 	_restart.text = "Restart puzzle" if confirming else "Restart"
 	_restart.theme_type_variation = "PrimaryButton" if confirming else "QuietButton"
 	_cancel.text = "Cancel" if confirming else "Back to gallery"
 	contain_focus.call_deferred()
+
+
+## What the picture shows (saved once it has been opened) and its colors.
+func _about() -> String:
+	var subject := str(_puzzle.get("subject", ""))
+	var colors := CompletedPuzzles.color_name(_puzzle)
+	return colors if subject == "" else "%s · %s" % [subject, colors]
 
 
 func _back() -> void:

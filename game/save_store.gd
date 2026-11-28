@@ -200,6 +200,11 @@ static func puzzle_meta(picture: Dictionary, id: String, now: int) -> Dictionary
 	# The picture a kit is made from, for recoloring and its name.
 	if request.has("picture"):
 		meta["picture"] = request["picture"]
+	# What it shows ("Horse, galloping"), so lists can name it without
+	# loading the picture (older puzzles get it once they're opened).
+	var subject := GemCatalog.picture_subject(picture)
+	if subject != "":
+		meta["subject"] = subject
 	return meta
 
 

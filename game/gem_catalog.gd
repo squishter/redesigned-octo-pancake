@@ -879,6 +879,63 @@ static func puzzle_title(request: Dictionary) -> String:
 	return puzzle_name(type_id)
 
 
+## What a posed animal is doing (AnimalMeshGenerator pose presets), as read
+## after its name ("Horse, galloping"); a preset not listed adds nothing.
+const ANIMAL_POSES := {
+	"rest": "resting", "eat": "eating", "graze": "grazing", "idle": "standing", "run": "running",
+	"walk": "walking", "sit": "sitting", "lie_down": "lying down", "play_bow": "ready to play",
+	"stretch": "stretching", "look_back": "looking back", "crouch": "crouching", "jump": "jumping",
+	"trot": "trotting", "swim": "swimming", "fly": "flying", "drift": "drifting", "alert": "on alert",
+	"head_low": "head lowered", "kick": "kicking", "landing": "landing", "headbutt": "headbutting",
+	"gallop": "galloping",
+}
+## Posed plants' flowers whose ids don't read as names on their own.
+const PLANT_FLOWER_NAMES := {"bell": "Bellflower", "star": "Star flower", "trumpet": "Trumpet flower"}
+
+
+## What a puzzle's picture shows, from its `source`: a posed animal's species
+## and pose ("Horse, galloping", "Fox portrait"), a posed plant's flower
+## ("Nodding tulip"), otherwise its kind ("Mandala", "Snowflake", "Your photo").
+static func picture_subject(picture: Dictionary) -> String:
+	var source: Dictionary = picture.get("source", {}) if picture.get("source") is Dictionary else {}
+	if source.get("kind", "") == "photo":
+		return "Your photo"
+	if source.get("animal_mesh") is Dictionary:
+		var animal: Dictionary = source["animal_mesh"]
+		var species := _species_name(str(animal.get("species", "")))
+		if species != "":
+			if str(animal.get("camera", "")).begins_with("head_"):
+				return "%s portrait" % species
+			var doing: String = ANIMAL_POSES.get(str(animal.get("pose", "")), "")
+			return species if doing == "" else "%s, %s" % [species, doing]
+	if source.get("plant_mesh") is Dictionary:
+		var plant: Dictionary = source["plant_mesh"]
+		var flower := str(plant.get("flower", ""))
+		if flower != "":
+			var name: String = PLANT_FLOWER_NAMES.get(flower, flower.replace("_", " ").capitalize())
+			match str(plant.get("pose", "")):
+				"nodding":
+					return "Nodding %s" % name.to_lower()
+				"reaching":
+					return "%s, reaching up" % name
+			return name
+	var variant := str(source.get("variant", ""))
+	for type_id: String in PUZZLES:
+		if PUZZLES[type_id]["variant"] == variant and not PUZZLES[type_id].get("kit", false):
+			return PUZZLES[type_id]["source"]
+	return "Picture" if source.get("kind", "") == "line_art" else ""
+
+
+## A posed model's display name as a plain species: no maker's note in
+## brackets ("Horse (Farm)"), color first ("Horse White" -> "White horse").
+static func _species_name(raw: String) -> String:
+	var name := raw.get_slice("(", 0).strip_edges()
+	for color: String in ["White", "Black", "Brown", "Grey", "Gray"]:
+		if name.ends_with(" " + color):
+			name = "%s %s" % [color, name.trim_suffix(" " + color).to_lower()]
+	return name
+
+
 ## Collage pictures she can make a kit from: every unlocked one, once kits
 ## are unlocked (none before).
 static func kit_pictures(unlocks: Dictionary) -> Array:
