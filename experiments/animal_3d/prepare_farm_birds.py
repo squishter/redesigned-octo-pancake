@@ -1,4 +1,5 @@
-"""Package the CC0 Kelgar rooster and hen (by Cestmir Dammer) with their textures.
+"""Package CC0 OpenGameArt animals from the cc0-monsters mirror: the Kelgar
+rooster and hen (by Cestmir Dammer) with their textures, and Snabisch's rabbit.
 
 Sources are OpenGameArt's "Rooster (Animated)" and "Chicken (animated)",
 mirrored with converted GLBs in https://github.com/oosawak/cc0-monsters
@@ -37,6 +38,9 @@ BIRDS = {
         "textures/UV-Texture.png",
         ["Cylinder"],
     ),
+    # Snabisch's CC0 rabbit (OpenGameArt "Rabbit"): colors come from its
+    # materials, so no texture; drop its flat ground-shadow card.
+    "snabisch_rabbit.glb": ("files/converted/rabbit-0/rabbit.glb", None, None, ["Plane"]),
 }
 
 
@@ -69,6 +73,10 @@ def main():
             if node.get("name") in drop:
                 node.pop("mesh", None)
                 node["name"] = node["name"] + "_dropped"
+        if archive is None:
+            write_glb(args.out / out_name, document, binary)
+            print(out_name, "untextured; dropped", drop)
+            continue
         image = Image.open(io.BytesIO(zipfile.ZipFile(args.mirror / archive).read(texture))).convert("RGB")
         image.thumbnail((1024, 1024), Image.LANCZOS)
         png = io.BytesIO()

@@ -110,6 +110,100 @@ static func get_profile(kind: String) -> Dictionary:
 				},
 				true
 			)
+		"quaternius_dino", "quaternius_dino_biped":
+			# Quaternius' CC0 dinosaurs use the farm rig's naming. Bipeds'
+			# "front legs" are arms, so they keep their authored stance.
+			p.merge(
+				{
+					"body": "Body",
+					"spine": ["Torso", "Shoulders"],
+					"neck": ["Neck"],
+					"head": "Head",
+					"tail": _numbered("Tail", 1, 5),
+					"look_limit": 12.0
+				},
+				true
+			)
+			if kind == "quaternius_dino":
+				for side in ["L", "R"]:
+					p.legs.append(
+						_leg("FrontUpLeg_" + side, "FrontLowLeg_" + side, "FrontFoot_" + side, true)
+					)
+					p.legs.append(
+						_leg("BackUpLeg_" + side, "BackLowLeg_" + side, "BackFoot_" + side, false)
+					)
+		"snabisch_rabbit":
+			p.merge(
+				{
+					"body": "Hips",
+					"spine": ["Spine", "Spine.001"],
+					"neck": ["Neck"],
+					"head": "Head",
+					"ears": ["Ear_L", "Ear_R"],
+					"tail": ["Tail"],
+					"look_limit": 12.0
+				},
+				true
+			)
+		"sketchfab_african_penguin":
+			p.merge(
+				{
+					"body": "Penguin_02",
+					"spine": ["Penguin.001_023", "Penguin.005_024"],
+					"neck": ["Penguin.003_025", "Penguin.004_026"],
+					"head": "AnimalHead_027",
+					"look_limit": 12.0
+				},
+				true
+			)
+		"sketchfab_flamingo":
+			p.merge(
+				{
+					"body": "flamingo_Pelvis_bone_33",
+					"spine":
+					["flamingo_Spine1_bone_30", "flamingo_Spine2_bone_29", "flamingo_Spine3_bone_28"],
+					"neck":
+					[
+						"flamingo_Neck1_bone_27",
+						"flamingo_Neck2_bone_26",
+						"flamingo_Neck3_bone_25",
+						"flamingo_Neck4_bone_24"
+					],
+					"head": "flamingo_Head_bone_15",
+					"tail": ["flamingo_Tail_bone_32"],
+					"look_limit": 10.0
+				},
+				true
+			)
+		"sketchfab_giraffe":
+			# Numbered bones; the legs hang off the root as controllers.
+			p.merge(
+				{
+					"body": "Bone_Armature",
+					"neck":
+					[
+						"Bone.030_Armature",
+						"Bone.031_Armature",
+						"Bone.032_Armature",
+						"Bone.033_Armature",
+						"Bone.034_Armature"
+					],
+					"head": "Bone.035_Armature",
+					"tail": _numbered_suffix("Bone.0", 10, 16, "_Armature"),
+					"look_limit": 10.0
+				},
+				true
+			)
+		"sketchfab_seahorse":
+			p.merge(
+				{
+					"body": "Bone_4",
+					"head": "Bone.001_3",
+					"tail": ["Bone.003_15", "Bone.004_14", "Bone.005_13", "Bone.006_12"],
+					"look_limit": 8.0
+				},
+				true
+			)
 		"toon_cat":
 			p.merge(
 				{
@@ -271,6 +365,13 @@ static func _numbered(prefix: String, first: int, last: int) -> Array:
 	var names := []
 	for i in range(first, last + 1):
 		names.append(prefix + str(i))
+	return names
+
+
+static func _numbered_suffix(prefix: String, first: int, last: int, suffix: String) -> Array:
+	var names := []
+	for i in range(first, last + 1):
+		names.append(prefix + "%02d" % i + suffix)
 	return names
 
 

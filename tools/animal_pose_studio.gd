@@ -244,7 +244,12 @@ func _load_model() -> void:
 			"take_off": "Taking off",
 			"land": "Landing",
 			"peck": "Pecking",
-			"crow": "Crowing"
+			"crow": "Crowing",
+			"swim": "Swimming",
+			"sleep": "Sleeping",
+			"preen": "Preening",
+			"call": "Calling",
+			"shake": "Shaking off"
 		},
 		true
 	)

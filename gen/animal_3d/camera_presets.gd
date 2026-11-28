@@ -106,9 +106,11 @@ static func _flying(animal: AnimalPoseModel) -> bool:
 
 
 static func _portrait_allowed(animal: AnimalPoseModel) -> bool:
-	# Bird head crops pick up the neck and wing roots and read as a blob.
+	# Bird, dinosaur and giraffe head crops pick up the neck (and wing roots)
+	# and read as a blob.
 	return (
 		animal.source_info.locomotion == "quadruped"
+		and AnimalPoseCatalog.anatomy(animal.model_id) not in ["dinosaur", "giraffe"]
 		and animal.head_direction().dot(animal.forward_direction()) > 0.35
 		and animal.head_vertices().size() >= 12
 	)

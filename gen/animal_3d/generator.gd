@@ -19,21 +19,30 @@ static func pick_model(rng: RandomNumberGenerator, recent: Array = []) -> String
 ## A seeded pick is retried with derived seeds until it has at least MIN_AREAS
 ## paintable areas roomy enough for stones (inscribed radius MIN_DEPTH in unit
 ## space; specks of a photo texture vanish at puzzle scale), so a plain coat on
-## a close crop or a bird in plain plumage doesn't make a near-empty puzzle. Options that pin a choice (as a saved
-## replay does) are never retried, so replays regrow exactly.
+## a close crop or a bird in plain plumage doesn't make a near-empty puzzle.
+## The first KEEP_MODEL retries keep the animal and ask for a decorative coat
+## (animals with flat natural colors would otherwise rarely appear); later ones
+## pick afresh. Options that pin a choice (as a saved replay does) are never
+## retried, so replays regrow exactly.
 const MIN_AREAS := 5
-const MIN_DEPTH := 0.02
-const ATTEMPTS := 6
+const MIN_DEPTH := 0.03
+const ATTEMPTS := 8
+const KEEP_MODEL := 3
 const PINNING := ["model", "pose", "pose_record", "camera", "coat"]
 
 
 static func generate(seed_value: int, options: Dictionary = {}) -> Dictionary:
 	var design := _attempt(seed_value, seed_value, options)
-	if PINNING.any(func(key: String) -> bool: return options.has(key)):
+	if PINNING.any(func(key: String) -> bool: return options.has(key)) or design.is_empty():
 		return design
+	var keep := options.duplicate()
+	keep.model = design.model
+	if not options.has("coat_mode"):
+		keep.coat_mode = "decorative"
 	var attempt := 1
 	while attempt < ATTEMPTS and not design.is_empty() and roomy_areas(design) < MIN_AREAS:
-		design = _attempt(seed_value, seed_value * 31 + attempt * 7919, options)
+		var retry_options: Dictionary = keep if attempt <= KEEP_MODEL else options
+		design = _attempt(seed_value, seed_value * 31 + attempt * 7919, retry_options)
 		attempt += 1
 	return design
 

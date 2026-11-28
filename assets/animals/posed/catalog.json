@@ -203,7 +203,7 @@
 				"take_off"
 			],
 			"source_sha256": "a7a0424884598be1a38ac9356b9a292c367803f612d7ead579db58c4f4dab937",
-			"states": 16
+			"states": 16.0
 		},
 		"m2m_eagle": {
 			"anatomy": "bird",
@@ -238,6 +238,96 @@
 			"source_sha256": "3ce1387eaa61b43bce606a9aba3fb34a907c9c7b594151ee15ea859e9b0ea8b8",
 			"states": 24.0
 		},
+		"quaternius_apatosaurus": {
+			"anatomy": "dinosaur",
+			"data_sha256": "59f4bbcca5d3b99ac214a93afe5a81f0371e2bc6160dbf69c2ed8031091b7b4b",
+			"file": "res://assets/animals/posed/quaternius_apatosaurus.dat",
+			"name": "Apatosaurus",
+			"presets": [
+				"rest",
+				"idle",
+				"jump",
+				"run",
+				"walk"
+			],
+			"source_sha256": "b9f437e9a9e6314547ec734665d86f998e77a859c67f8ac8ee1e59683aad2adb",
+			"states": 16.0
+		},
+		"quaternius_parasaurolophus": {
+			"anatomy": "dinosaur",
+			"data_sha256": "99d5da026e3dc58ad9f44679794fdf5edef0e4bb2c1b78e4fdd76b88685ea713",
+			"file": "res://assets/animals/posed/quaternius_parasaurolophus.dat",
+			"name": "Parasaurolophus",
+			"presets": [
+				"rest",
+				"idle",
+				"jump",
+				"run",
+				"walk"
+			],
+			"source_sha256": "0b1d9ec0d89cf911f37764f300478db1412da5fb661780d9daa18fdacec6f7ea",
+			"states": 16.0
+		},
+		"quaternius_stegosaurus": {
+			"anatomy": "dinosaur",
+			"data_sha256": "f2b8281ac1efa284a43f466d728d2efbdbca8f3301caabe94ab7ec49bc523353",
+			"file": "res://assets/animals/posed/quaternius_stegosaurus.dat",
+			"name": "Stegosaurus",
+			"presets": [
+				"rest",
+				"idle",
+				"jump",
+				"run",
+				"walk"
+			],
+			"source_sha256": "5369a2a4bdd44b885e7fbc83ee56503fda97efa3cd85cf66982c98fd51e80c85",
+			"states": 16.0
+		},
+		"quaternius_trex": {
+			"anatomy": "dinosaur",
+			"data_sha256": "fb6b5a3a9b7a701e7f786dd0c598c7d352221c1ed37fe7ef212155ffb15880ab",
+			"file": "res://assets/animals/posed/quaternius_trex.dat",
+			"name": "T. rex",
+			"presets": [
+				"rest",
+				"idle",
+				"jump",
+				"run",
+				"walk"
+			],
+			"source_sha256": "c41bae540c21186128c8b21e0d23d6bda0b17a32d6a56b45d816281b6fbdbe49",
+			"states": 16.0
+		},
+		"quaternius_triceratops": {
+			"anatomy": "dinosaur",
+			"data_sha256": "1aff5dc401abd751a6785a4ac121b033f8b723502a39b11e7cfbe2112a57f646",
+			"file": "res://assets/animals/posed/quaternius_triceratops.dat",
+			"name": "Triceratops",
+			"presets": [
+				"rest",
+				"idle",
+				"jump",
+				"run",
+				"walk"
+			],
+			"source_sha256": "5546f9c43543e4cda4ecbae69e159002c7c88b74fc501540383ab530188d8ddc",
+			"states": 16.0
+		},
+		"quaternius_velociraptor": {
+			"anatomy": "dinosaur",
+			"data_sha256": "fdd8b8f6ea4b9766436d6c5f9a32a3d471c4be1311aa8547a0e809a00e3c82b9",
+			"file": "res://assets/animals/posed/quaternius_velociraptor.dat",
+			"name": "Velociraptor",
+			"presets": [
+				"rest",
+				"idle",
+				"jump",
+				"run",
+				"walk"
+			],
+			"source_sha256": "9e15d99fc46e8e859338c0fe182fc66fcfdd826c117879170ad5f3218f545d0d",
+			"states": 16.0
+		},
 		"shepherd_shepherd": {
 			"anatomy": "canine",
 			"data_sha256": "f4fe69f16b82732a81c8d022f5dfe2fbe7ecf27c82d646c87946e79d6ca3fe68",
@@ -260,6 +350,77 @@
 			],
 			"source_sha256": "ca9925e5aeb95242dd77a7474f6b54db93ad5de4beb45de290024cf6447ccd65",
 			"states": 32.0
+		},
+		"sketchfab_african_penguin": {
+			"anatomy": "penguin",
+			"data_sha256": "a4df5a55d94693bc49e50c899e5d67426fa5aeffc6549c8a63e0b132b0196c90",
+			"file": "res://assets/animals/posed/sketchfab_african_penguin.dat",
+			"name": "African penguin",
+			"presets": [
+				"rest",
+				"call",
+				"idle",
+				"swim",
+				"preen",
+				"shake",
+				"sit",
+				"sleep",
+				"walk"
+			],
+			"source_sha256": "2970f5d9b24e778057bf5aa6c9510999dbd32075a7da32a785081894d1185076",
+			"states": 20.0
+		},
+		"sketchfab_flamingo": {
+			"anatomy": "bird",
+			"data_sha256": "f466bca9b5e12b90de3f7009d8a7c6b6ba821ffbb1d2c07c5a5afe6aa8db2f6a",
+			"file": "res://assets/animals/posed/sketchfab_flamingo.dat",
+			"name": "Flamingo",
+			"presets": [
+				"rest",
+				"idle"
+			],
+			"source_sha256": "a38c45c73561553042125a0ad36dcf35db88c37324316f571c9920175a41f36c",
+			"states": 4.0
+		},
+		"sketchfab_giraffe": {
+			"anatomy": "giraffe",
+			"data_sha256": "37bea91784d5697e4a2102cd35baf7350569beb4c7d35487c38639ad1b6a22c6",
+			"file": "res://assets/animals/posed/sketchfab_giraffe.dat",
+			"name": "Giraffe",
+			"presets": [
+				"rest",
+				"walk"
+			],
+			"source_sha256": "7cb636cff13205e4d5fc2178797a1081dc05f5f317c01cdc3cedfa687e3ea45e",
+			"states": 6
+		},
+		"sketchfab_seahorse": {
+			"anatomy": "seahorse",
+			"data_sha256": "3ef476bfbb961145b1d00f323318877a8657eebc1958f18406b11dd2bb14df25",
+			"file": "res://assets/animals/posed/sketchfab_seahorse.dat",
+			"name": "Seahorse",
+			"presets": [
+				"rest",
+				"swim"
+			],
+			"source_sha256": "b0cecffe1b3efeb85fee30dc12837f6fa999b16b0bbf89324324df21d1d98678",
+			"states": 4.0
+		},
+		"snabisch_rabbit": {
+			"anatomy": "lagomorph",
+			"data_sha256": "feb403e40b6b8bdd47bd4629425259ed6681cffac38c83e3edfa9121a85b909a",
+			"file": "res://assets/animals/posed/snabisch_rabbit.dat",
+			"name": "Rabbit",
+			"presets": [
+				"rest",
+				"idle",
+				"alert",
+				"jump",
+				"run",
+				"sit"
+			],
+			"source_sha256": "5d0729424fdba07d063acaa83507b9333e0d8dd938a75f535d27ed1af216821a",
+			"states": 16.0
 		},
 		"toon_cat_toon_cat_free": {
 			"anatomy": "feline",

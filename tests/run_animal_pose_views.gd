@@ -118,7 +118,7 @@ func _eligibility(animal: AnimalPoseModel) -> void:
 	var choices := animal.available_poses()
 	var kind := AnimalPoseCatalog.anatomy(animal.model_id)
 	if "sit" in choices:
-		_check(kind in ["canine", "feline"], animal.model_id + " sitting anatomy")
+		_check(kind in ["canine", "feline", "penguin", "lagomorph"], animal.model_id + " sitting anatomy")
 	if "trot" in choices:
 		_check(kind == "equine", animal.model_id + " trotting anatomy")
 	if "play_bow" in choices:
@@ -130,9 +130,13 @@ func _eligibility(animal: AnimalPoseModel) -> void:
 	for bird_pose in AnimalPoseCatalog.BIRD_CLIPS:
 		if bird_pose in choices:
 			_check(kind == "bird", animal.model_id + " " + bird_pose + " is a bird pose")
-	if kind == "bird":
-		_check(AnimalSurfaceCoat.available(animal.model_id) == PackedStringArray(["source"]), "birds keep plumage")
-	if kind in ["bird", "fowl"]:
+	if animal.model_id.begins_with("m2m_"):
+		_check(
+			AnimalSurfaceCoat.available(animal.model_id, "natural") == PackedStringArray(["source"])
+			and Array(AnimalSurfaceCoat.available(animal.model_id, "decorative")) == AnimalSurfaceCoat.BIRD_MOTIFS,
+			"long-winged birds take plumage or scattered motifs"
+		)
+	if kind in ["bird", "fowl", "dinosaur", "giraffe", "penguin", "seahorse"]:
 		_check(not ("head_front" in AnimalCameraPresets.available(animal)), "no bird head crops")
 	if animal.source_info.get("airborne_only", false):
 		for grounded in ["idle", "walk", "hop"]:
