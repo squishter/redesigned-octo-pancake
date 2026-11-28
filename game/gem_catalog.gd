@@ -887,7 +887,9 @@ const ANIMAL_POSES := {
 	"stretch": "stretching", "look_back": "looking back", "crouch": "crouching", "jump": "jumping",
 	"trot": "trotting", "swim": "swimming", "fly": "flying", "drift": "drifting", "alert": "on alert",
 	"head_low": "head lowered", "kick": "kicking", "landing": "landing", "headbutt": "headbutting",
-	"gallop": "galloping",
+	"gallop": "galloping", "hop": "hopping", "flap": "flying", "glide": "gliding", "take_off": "taking off",
+	"land": "landing", "peck": "pecking", "crow": "crowing", "sleep": "sleeping", "preen": "preening",
+	"call": "calling", "shake": "shaking off",
 }
 ## Posed plants' flowers whose ids don't read as names on their own.
 const PLANT_FLOWER_NAMES := {"bell": "Bellflower", "star": "Star flower", "trumpet": "Trumpet flower"}
